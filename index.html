@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나의 여덟 글자 — 쉬운 사주 풀이</title>
+<meta name="description" content="생년월일시를 넣으면 사주 여덟 글자를 한 자리씩 쉽게 풀어주고, 잘 맞는 사람과 휴양지·아이템까지 알려줘요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.7.8/lunar.js"></script>
+<style>
+  :root{
+    --bg:#F6F1E7; --paper:#FFFDF8; --ink:#2A2622; --muted:#7A7166; --line:#E4DACB; --soft:#F8F3EA;
+    --wood:#4F8A5B; --fire:#D0533C; --earth:#C08F35; --metal:#8A8F98; --water:#2E4E7E;
+    --accent:#8C3B2E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+  header{text-align:center;margin-bottom:36px}
+  .seal{display:inline-flex;width:52px;height:52px;border:2px solid var(--accent);color:var(--accent);border-radius:8px;align-items:center;justify-content:center;font-family:'Gowun Batang',serif;font-size:26px;font-weight:700;transform:rotate(-4deg);margin-bottom:16px}
+  h1{font-family:'Gowun Batang',serif;font-size:34px;letter-spacing:-.5px}
+  header p{color:var(--muted);margin-top:6px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px;margin-bottom:20px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .field{display:flex;flex-direction:column;gap:6px;flex:1;min-width:90px}
+  label{font-size:13px;color:var(--muted);font-weight:500}
+  select,input[type=number]{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .seg button{font:inherit;border:0;background:#fff;padding:9px 16px;cursor:pointer;color:var(--muted)}
+  .seg button.on{background:var(--ink);color:#fff}
+  .checks{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:20px}
+  .checks label{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
+  .go{width:100%;font:inherit;font-weight:700;font-size:16px;padding:14px;border:0;border-radius:12px;background:var(--accent);color:#fff;cursor:pointer}
+  .go:hover{filter:brightness(1.08)}
+  .hint{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
+  #result{display:none}
+  h2{font-family:'Gowun Batang',serif;font-size:22px;margin-bottom:14px;line-height:1.45}
+  .eyebrow{font-size:12px;letter-spacing:2px;color:var(--accent);font-weight:700;margin-bottom:4px}
+  .step{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;font-size:11px;padding:0 7px;margin-right:6px;letter-spacing:0}
+  /* 만세력 표 */
+  .msr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:rtl}
+  .col{direction:ltr;text-align:center;display:flex;flex-direction:column;gap:6px}
+  .cap{font-size:12px;color:var(--muted);font-weight:500}
+  .tg{font-size:12px;font-weight:700;color:var(--ink);min-height:18px}
+  .tg.me{color:var(--accent)}
+  .ch{border-radius:12px;padding:10px 4px;color:#fff;position:relative}
+  .ch .h{font-family:'Gowun Batang',serif;font-size:32px;line-height:1.1;font-weight:700}
+  .ch .k{font-size:12px;opacity:.92}
+  .ch.me{outline:3px solid var(--ink);outline-offset:2px}
+  .ch.empty{background:#EEE7DA!important;color:var(--muted)}
+  .sub{font-size:11.5px;color:var(--muted);line-height:1.5}
+  .sub b{color:var(--ink);font-weight:500}
+  .badge{display:inline-block;font-size:10px;background:#F3E3C4;color:#7A5410;border-radius:8px;padding:0 6px;margin-top:2px}
+  .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+  .meta b{color:var(--ink);font-weight:500}
+  .e0{background:var(--wood)}.e1{background:var(--fire)}.e2{background:var(--earth)}.e3{background:var(--metal)}.e4{background:var(--water)}
+  .t0{color:var(--wood)}.t1{color:var(--fire)}.t2{color:var(--earth)}.t3{color:var(--metal)}.t4{color:var(--water)}
+  /* 기둥 풀이 */
+  .pz{padding:18px 0;border-top:1px dashed var(--line)}
+  .pz:first-of-type{border-top:0;padding-top:4px}
+  .pz-head{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+  .pz-head .nm{font-family:'Gowun Batang',serif;font-size:19px;font-weight:700}
+  .pz-head .gung{font-size:13px;color:var(--muted)}
+  .ln{display:flex;gap:10px;margin-top:8px}
+  .pill{flex:none;font-size:12px;font-weight:700;border-radius:8px;padding:2px 9px;height:fit-content;color:#fff;margin-top:3px;white-space:nowrap}
+  .ln p{font-size:15px}
+  .ln p .core{color:var(--muted);font-size:13px;display:block}
+  /* bars */
+  .bars{display:flex;flex-direction:column;gap:9px;margin:4px 0 16px}
+  .bar{display:grid;grid-template-columns:56px 1fr 22px;align-items:center;gap:10px;font-size:14px}
+  .track{height:10px;background:#EFE8DB;border-radius:6px;overflow:hidden}
+  .fill{height:100%;border-radius:6px}
+  .hero{font-family:'Gowun Batang',serif;font-size:28px;line-height:1.35;margin:2px 0 14px}
+  .quote{background:var(--soft);border-left:3px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+  p+p{margin-top:8px}
+  .muted{color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .chip{font-size:13px;padding:4px 12px;border-radius:20px;background:#F1EADD}
+  .match{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-top:1px dashed var(--line)}
+  .match.first{border-top:0;padding-top:4px}
+  .stamp{flex:none;width:72px;height:72px;border-radius:14px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .stamp .h{font-family:'Gowun Batang',serif;font-size:30px;font-weight:700;line-height:1}
+  .stamp .k{font-size:11px;margin-top:4px}
+  .match h3{font-size:16px;margin-bottom:4px}
+  .label{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--accent);margin-bottom:2px}
+  .sec-title{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:1px;margin:18px 0 2px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .mini{background:var(--soft);border-radius:12px;padding:14px}
+  .mini b{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-bottom:4px}
+  .list{list-style:none;display:flex;flex-direction:column;gap:4px}
+  .list li::before{content:'· ';color:var(--accent);font-weight:700}
+  footer{text-align:center;font-size:12px;color:var(--muted);margin-top:28px}
+  .again{display:block;margin:0 auto;background:none;border:1px solid var(--line);padding:10px 20px;border-radius:10px;font:inherit;cursor:pointer;color:var(--ink)}
+  @media (max-width:520px){
+    h1{font-size:28px}.card{padding:22px 16px}.ch .h{font-size:26px}.grid2{grid-template-columns:1fr}.hero{font-size:24px}.msr{gap:6px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="seal">命</div>
+    <h1>나의 여덟 글자</h1>
+    <p>사주 여덟 글자를 한 자리씩 쉽게 풀고,<br>나랑 잘 맞는 사람과 휴양지까지 알려줄게요.</p>
+  </header>
+
+  <section class="card" id="form">
+    <div class="row" style="align-items:center;gap:12px">
+      <div class="seg" id="sex">
+        <button type="button" class="on" data-v="F">여자</button>
+        <button type="button" data-v="M">남자</button>
+      </div>
+      <div class="seg" id="cal">
+        <button type="button" class="on" data-v="solar">양력</button>
+        <button type="button" data-v="lunar">음력</button>
+      </div>
+      <label id="leapWrap" style="display:none;align-items:center;gap:6px;font-size:14px;color:var(--ink)"><input type="checkbox" id="leap"> 윤달</label>
+    </div>
+    <div class="row">
+      <div class="field"><label for="y">년</label><input type="number" id="y" min="1900" max="2100" placeholder="2000"></div>
+      <div class="field"><label for="m">월</label><select id="m"></select></div>
+      <div class="field"><label for="d">일</label><select id="d"></select></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="hh">태어난 시</label><select id="hh"></select></div>
+      <div class="field"><label for="mm">분</label><select id="mm"></select></div>
+    </div>
+    <div class="checks">
+      <label><input type="checkbox" id="noTime"> 태어난 시간을 몰라요</label>
+      <label title="한국 표준시는 실제 태양 시각보다 약 30분 빨라서, 사주에서는 보통 30분을 빼고 봐요."><input type="checkbox" id="adj" checked> 한국 시간 보정 (−30분)</label>
+    </div>
+    <button class="go" id="go">내 사주 풀어보기</button>
+    <p class="hint">입력한 정보는 어디에도 저장되거나 전송되지 않아요. 계산은 전부 이 화면 안에서 해요.</p>
+  </section>
+
+  <div id="result"></div>
+
+  <footer>재미로 보는 간단 풀이예요. 정통 명리 상담을 대신하지 않아요.</footer>
+</div>
+
+<script>
+/* ================= 기본 데이터 ================= */
+const GAN='甲乙丙丁戊己庚辛壬癸', GK='갑을병정무기경신임계', GE=[0,0,1,1,2,2,3,3,4,4];
+const ZHI='子丑寅卯辰巳午未申酉戌亥', ZK='자축인묘진사오미신유술해', ZE=[4,2,0,0,2,1,1,2,3,3,2,4];
+const ZBON=[9,5,0,1,4,2,3,5,6,7,4,8];                       // 지지 본기(정기) 천간
+const JJG=['壬癸','癸辛己','戊丙甲','甲乙','乙癸戊','戊庚丙','丙己丁','丁乙己','戊壬庚','庚辛','辛丁戊','戊甲壬']; // 지장간
+const EL=['목','화','토','금','수'], ELH=['木','火','土','金','水'];
+const ELCOL=['var(--wood)','var(--fire)','var(--earth)','var(--metal)','var(--water)'];
+const josa=(e,a,b)=>([0,3].includes(e)?a:b);                // 목·금 → 받침 있음
+const gen=x=>(x+1)%5, ctrl=x=>(x+2)%5, genBy=x=>(x+4)%5, ctrlBy=x=>(x+3)%5;
+const UNSEONG=['장생','목욕','관대','건록','제왕','쇠','병','사','묘','절','태','양'];
+const SAENG=[11,6,2,9,2,9,5,0,8,3];                         // 각 천간의 장생 지지
+const GWIIN={0:[1,7],4:[1,7],6:[1,7],1:[0,8],5:[0,8],2:[11,9],3:[11,9],7:[2,6],8:[5,3],9:[5,3]}; // 천을귀인
+
+// 십성
+function tenGod(me,s){
+  const a=GE[me], b=GE[s], same=(me%2)===(s%2);
+  if(a===b) return same?'비견':'겁재';
+  if(gen(a)===b) return same?'식신':'상관';
+  if(ctrl(a)===b) return same?'편재':'정재';
+  if(ctrlBy(a)===b) return same?'편관':'정관';
+  return same?'편인':'정인';
+}
+const TGCOL={비견:0,겁재:0,식신:1,상관:1,편재:2,정재:2,편관:3,정관:3,편인:4,정인:4};
+const TGCOLOR=['#6B6157','#B4743A','#C08F35','#5B6C86','#7A5C8E'];
+
+// 십성 풀이: core + 자리별(년·월·일지·시)
+const TG={
+  비견:{core:'나와 같은 기운 — 자립심, 주관, 동료',
+    p:['형제·친구가 많은 환경에서 자랐고, 어릴 때부터 자기 주관이 뚜렷해요.','사회에서 동료·라이벌과 어깨를 나란히 하며 성장해요. 내 방식대로 독립적으로 일할 때 힘이 나요.','배우자 자리에 비견을 깔고 있어요. 친구 같은 연애, 대등하고 동등한 관계를 원해요.','나이 들수록 더 주체적으로, 내 일을 끝까지 해내는 사람이 돼요.']},
+  겁재:{core:'경쟁심과 승부욕, 밀어붙이는 추진력',
+    p:['어릴 때부터 경쟁 속에서 자라 지기 싫어하는 마음이 커요.','사회에서 승부욕이 원동력이에요. 큰 판일수록 밀어붙이는 힘이 나와요.','배우자 자리에 겁재 — 자존심 강한 연애, 서로 밀고 당기는 긴장감이 있어요.','말년에도 도전 정신이 살아 있어요. 대신 돈 관리는 꼼꼼히.']},
+  식신:{core:'먹고 즐기고 만들어내는 재능, 여유',
+    p:['어린 시절 먹을 복과 재주를 타고났어요.','사회에서 전문성과 꾸준한 결과물로 인정받아요. 좋아하는 일을 직업으로 삼기 좋은 구조.','배우자 자리에 식신 — 편안하고 다정한 관계, 함께 맛있는 걸 즐기는 사랑이에요.','말년이 여유롭고, 자녀·후배 복이 있어요.']},
+  상관:{core:'톡톡 튀는 표현력, 끼, 날카로운 감각',
+    p:['어릴 때부터 말 잘하고 눈치 빠른 아이였어요.','사회에서 말과 아이디어로 판을 바꾸는 사람. 틀에 갇히는 걸 싫어해요.','배우자 자리에 상관 — 표현이 솔직하고 상대에 대한 기대치가 높아요.','나이 들어서도 감각이 살아 있는 크리에이터. 자녀가 재주가 많아요.']},
+  편재:{core:'큰 돈과 넓은 활동 무대, 사교성',
+    p:['활동적인 집안 분위기에서 일찍부터 넓은 세상을 경험해요.','사회에서 스케일 큰 일과 사업 감각을 발휘해요. 사람을 움직이는 힘이 있어요.','배우자 자리에 편재 — 매력적이고 자유로운 연애, 인기가 많아요.','말년에 재물 운이 커요. 투자·사업 감각이 살아 있어요.']},
+  정재:{core:'성실하게 모으는 재물, 꼼꼼함',
+    p:['알뜰하고 안정적인 집안 분위기에서 자랐어요.','사회에서 성실함과 꼼꼼함으로 신뢰받아요. 월급·저축 운이 좋아요.','배우자 자리에 정재 — 현실적이고 살림 잘하는 안정적인 배우자를 만나요.','말년에 차곡차곡 모은 재산이 든든해요.']},
+  편관:{core:'카리스마, 책임감, 위기 돌파력',
+    p:['어릴 때 엄격한 환경이나 시련을 겪으며 단단해졌어요.','사회에서 큰 책임과 압박을 버텨내고 리더가 되는 사람이에요.','배우자 자리에 편관 — 강렬하고 카리스마 있는 상대에게 끌려요.','나이 들수록 권위와 명예가 따라와요. 자녀가 독립적이에요.']},
+  정관:{core:'바른 규칙과 명예, 신뢰',
+    p:['반듯한 집안 분위기에서 예의 바른 아이로 자랐어요.','사회에서 조직의 인정과 승진 운이 있어요. "믿고 맡길 수 있는 사람"으로 불려요.','배우자 자리에 정관을 깔고 태어났어요. 반듯하고 능력 있는 배우자 복, 품위 있는 결혼 생활을 뜻해요. 나 스스로도 원칙과 체면을 중요하게 여겨요.','말년까지 명예를 지키고, 자녀가 반듯해요.']},
+  편인:{core:'남다른 직관과 영감, 깊은 생각',
+    p:['어릴 때부터 생각이 많고 감수성이 남달랐어요.','사회에서 기획·전문 기술·특수 분야처럼 나만의 무기가 있는 곳에서 빛나요.','배우자 자리에 편인 — 정신적으로 깊이 통하는 사람을 원해요.','말년에 학문·예술·영성처럼 깊이 있는 세계에 빠져요.']},
+  정인:{core:'배움, 보살핌, 윗사람의 인정',
+    p:['부모와 조상 덕이 있고, 사랑받으며 자란 어린 시절이에요.','사회에서 자격·학위·윗사람 덕을 봐요. 배울수록 성장하는 타입.','배우자 자리에 정인 — 나를 챙겨주고 이해해주는 배우자를 만나요.','말년에 존경받고, 자녀 덕을 봐요.']}
+};
+const GUNG=[{nm:'년주',g:'조상 · 어린 시절 (0~20세)'},{nm:'월주',g:'부모 · 사회생활 (20~40세)'},{nm:'일주',g:'나 자신 · 배우자 (40~60세)'},{nm:'시주',g:'자녀 · 말년 (60세~)'}];
+
+// 일간(나)
+const DAY={
+  '甲':{img:'곧게 뻗은 큰 나무',kw:['리더십','정의감','성장'],txt:'위로 곧게 자라는 큰 나무예요. 한번 정하면 밀고 나가는 추진력이 있고, 사람들을 이끄는 자리에 자연스럽게 서요.'},
+  '乙':{img:'바람에 흔들리는 꽃과 덩굴',kw:['유연함','생활력','친화력'],txt:'부드럽게 휘어지지만 절대 꺾이지 않는 꽃과 덩굴이에요. 어떤 환경에서도 길을 찾아내는 생활력과 사람을 엮는 센스가 있어요.'},
+  '丙':{img:'하늘의 태양',kw:['열정','표현력','밝음'],txt:'모두를 비추는 태양이에요. 밝고 솔직하고 에너지가 넘쳐서 있는 곳마다 분위기를 살려요.'},
+  '丁':{img:'어둠을 밝히는 촛불',kw:['섬세함','따뜻함','집중력'],txt:'어둠 속을 은은하게 밝히는 촛불이에요. 겉은 조용해도 속은 뜨겁고, 사람을 세심하게 챙겨요.'},
+  '戊':{img:'묵직한 큰 산',kw:['듬직함','신뢰','포용력'],txt:'움직이지 않는 큰 산이에요. 믿음직하고 속이 깊어서 사람들이 기대러 와요.'},
+  '己':{img:'곡식을 키우는 논밭',kw:['실속','배려','현실감'],txt:'씨앗을 받아 키워내는 기름진 땅이에요. 현실 감각이 좋고, 사람과 일을 차곡차곡 키워내요.'},
+  '庚':{img:'단단한 원석, 바위',kw:['결단력','의리','추진력'],txt:'아직 다듬어지지 않은 단단한 쇠와 바위예요. 결단이 빠르고 의리가 있고, 시련에 단련될수록 명검이 돼요.'},
+  '辛':{img:'반짝이는 보석',kw:['감각','완벽주의','자존감'],txt:'잘 세공된 보석이에요. 미적 감각과 기준이 높고 디테일에 강해요. 남들 눈에 반짝일 때 가장 힘이 나요.'},
+  '壬':{img:'넓은 바다와 큰 강',kw:['스케일','지혜','자유'],txt:'멈추지 않고 흐르는 큰 물이에요. 생각의 스케일이 크고 어디든 흘러가 적응해요.'},
+  '癸':{img:'촉촉한 이슬비',kw:['직관','공감','섬세함'],txt:'조용히 스며드는 이슬과 비예요. 눈치가 빠르고 직관이 좋아 말하지 않아도 마음을 읽어요.'}
+};
+const GROUPTXT={bi:'주관과 자립심',in:'생각과 배움, 보호받는 기운',sik:'표현력과 재능',jae:'현실 감각과 재물 욕심',gwan:'책임감과 명예욕'};
+
+// 과다 형상
+const EXCESS={
+  '3-2':['토다금매(土多金埋)','흙이 너무 많아 보석이 흙에 묻혀버린 형상이에요. 재능과 빛이 충분한데 생각·걱정·주변의 보호(토)에 가려 드러나지 못할 때가 있어요. 맑은 물로 흙을 씻어내야 비로소 반짝여요.',4],
+  '0-4':['수다목표(水多木漂)','물이 넘쳐 나무가 떠내려가는 형상이에요. 생각과 감정이 많아 중심이 흔들릴 수 있어요. 단단한 흙이 둑이 되어 뿌리를 잡아줘야 해요.',2],
+  '1-0':['목다화식(木多火熄)','장작이 너무 많아 오히려 불이 숨 막히는 형상이에요. 쇠로 가지를 쳐줘야 불이 다시 살아나요.',3],
+  '2-1':['화다토초(火多土焦)','불이 너무 세서 흙이 바싹 마른 형상이에요. 물로 적셔줘야 생명을 키울 수 있어요.',4],
+  '4-3':['금다수탁(金多水濁)','쇠가 너무 많아 물이 탁해진 형상이에요. 나무로 흘려보내야 물이 맑아져요.',0],
+  '0-0':['군목(群木)','나무가 빽빽한 숲이라 서로 햇빛을 다투는 형상이에요. 쇠로 다듬거나 불로 꽃피워야 해요.',1],
+  '2-2':['중토(重土)','흙이 겹겹이 쌓인 형상이에요. 나무가 뚫고 들어가거나 쇠로 기운을 빼줘야 숨통이 트여요.',3]
+};
+
+// 천간합
+const HAP={0:5,5:0,1:6,6:1,2:7,7:2,3:8,8:3,4:9,9:4};
+const HAPTXT={
+  '甲己':['갑기합','큰 나무가 기름진 땅에 뿌리내리는 관계. 서로에게 안정감과 믿음을 줘요.'],
+  '乙庚':['을경합','부드러운 꽃과 단단한 쇠의 만남. 정반대라서 오히려 강하게 끌려요.'],
+  '丙辛':['병신합','보석이 태양 아래에서 가장 빛나는 관계. 첫눈에 끌리는 매력, 서로를 빛나게 해줘요.'],
+  '丁壬':['정임합','촛불이 밤바다를 비추는 관계. 감성적이고 로맨틱한 끌림이 있어요.'],
+  '戊癸':['무계합','큰 산에 촉촉한 비가 내리는 관계. 서로 부족한 부분을 조용히 채워줘요.']
+};
+
+// 기운별 휴양지·아이템
+const ELINFO=[
+  {need:'새로 시작하고 자라나는 힘',trip:['발리 우붓 정글 리조트','교토 아라시야마 대나무 숲','뉴질랜드 자연 여행','강원도 숲속 스테이'],item:['반려 식물·화분','우드 소품, 원목 가구','초록 컬러 니트·가방','허브·우디 향 아로마'],color:'초록',dir:'동쪽'},
+  {need:'밝게 드러내고 표현하는 힘',trip:['하와이','칸쿤','산토리니 선셋','두바이'],item:['향초·캔들','레드·코랄 립','선글라스','주황·레드 포인트 아이템'],color:'빨강·주황',dir:'남쪽'},
+  {need:'중심을 잡고 버티는 힘',trip:['스위스 알프스','미국 세도나','몽골 초원','지리산 산속 한옥 스테이'],item:['도자기·세라믹 머그','베이지·카멜 니트','다이어리·플래너','황토·스톤 소재 소품'],color:'노랑·베이지',dir:'중앙'},
+  {need:'정리하고 결단하는 힘',trip:['뉴욕','싱가포르','홍콩','파리 같은 세련된 도시'],item:['실버 주얼리','메탈 시계','화이트 셔츠','깔끔한 정리함·파우치'],color:'흰색·은색',dir:'서쪽'},
+  {need:'흐르고 식히고 씻어내는 힘',trip:['몰디브 수상 빌라','오키나와 바다','제주 해안 숙소','스위스 루체른 호수'],item:['진주 귀걸이','블랙·네이비 아이템','예쁜 텀블러·물병','아쿠아·마린 계열 향수'],color:'검정·남색',dir:'북쪽'}
+];
+
+/* ================= 계산 ================= */
+function getPillars(o){
+  let solar;
+  const h=o.noTime?12:o.h, mi=o.noTime?0:o.mi;
+  if(o.lunar){ solar=Lunar.fromYmdHms(o.y,o.leap?-o.m:o.m,o.d,h,mi,0).getSolar(); }
+  else { solar=Solar.fromYmdHms(o.y,o.m,o.d,h,mi,0); }
+  if(!o.noTime && o.adj){
+    const dt=new Date(solar.getYear(),solar.getMonth()-1,solar.getDay(),solar.getHour(),solar.getMinute()-30);
+    solar=Solar.fromYmdHms(dt.getFullYear(),dt.getMonth()+1,dt.getDate(),dt.getHours(),dt.getMinutes(),0);
+  }
+  const ec=solar.getLunar().getEightChar();
+  const arr=[ec.getYear(),ec.getMonth(),ec.getDay(),o.noTime?null:ec.getTime()];
+  return {solar,pillars:arr.map(p=>p?{g:GAN.indexOf(p[0]),z:ZHI.indexOf(p[1])}:null)};
+}
+
+function analyze(P){
+  const me=P[2].g, meE=GE[me];
+  const cnt=[0,0,0,0,0], w=[0,0,0,0,0];
+  P.forEach((p,i)=>{ if(!p) return;
+    cnt[GE[p.g]]++; cnt[ZE[p.z]]++;
+    w[GE[p.g]]+=1; w[ZE[p.z]]+=(i===1?2:1);           // 월지 2배
+  });
+  const total=w.reduce((a,b)=>a+b,0);
+  const rel={bi:meE,in:genBy(meE),sik:gen(meE),jae:ctrl(meE),gwan:ctrlBy(meE)};
+  const groupOf=e=>Object.keys(rel).find(k=>rel[k]===e);
+  const ratio=(w[rel.bi]+w[rel.in])/total, strong=ratio>=0.5;
+  const level=ratio>=0.65?'아주 강한 편':ratio>=0.5?'강한 편':ratio>=0.38?'약한 편':'아주 약한 편';
+  const mz=P[1].z, summer=[5,6,7].includes(mz), winter=[11,0,1].includes(mz);
+  const season=summer?'여름':winter?'겨울':[2,3,4].includes(mz)?'봄':'가을';
+  const maxN=Math.max(...cnt), maxE=cnt.indexOf(maxN);
+
+  let yong, why, excess=null;
+  if(maxN>=3 && EXCESS[meE+'-'+maxE] && (maxE===rel.in||maxE===rel.bi)){
+    const x=EXCESS[meE+'-'+maxE]; excess={name:x[0],txt:x[1]}; yong=x[2];
+    why=`${EL[maxE]}(${ELH[maxE]}) 기운이 넘쳐서, 이를 풀어줄 ${EL[yong]}(${ELH[yong]}) 기운이 필요해요.`;
+  } else if(summer && cnt[4]<=2){ yong=4; why='한여름에 태어나 사주가 뜨겁고 건조해요. 열기를 식혀줄 물 기운이 1순위.'; }
+  else if(winter && cnt[1]<=2){ yong=1; why='한겨울에 태어나 사주가 차가워요. 몸과 마음을 데워줄 불 기운이 1순위.'; }
+  else if(strong){
+    if(cnt[rel.in]>=3){ yong=rel.jae; why='나를 도와주는 기운이 넘쳐서, 그걸 덜어내고 현실로 움직이게 하는 기운이 필요해요.'; }
+    else { yong=rel.sik; why='내 에너지가 넘쳐서, 밖으로 표현하고 흘려보낼 기운이 필요해요.'; }
+  } else {
+    if(cnt[rel.jae]>=3){ yong=rel.bi; why='해야 할 일과 욕심이 많아 힘이 부쳐요. 같은 편이 되어줄 기운이 필요해요.'; }
+    else { yong=rel.in; why='나를 지탱해주고 채워줄 기운이 필요해요.'; }
+  }
+  const missing=cnt.map((c,i)=>c===0?i:-1).filter(i=>i>=0);
+  return {me,meE,cnt,rel,groupOf,strong,level,season,maxN,maxE,yong,why,excess,missing};
+}
+
+function unseong(me,z){ const s=SAENG[me]; return UNSEONG[me%2===0?(z-s+12)%12:(s-z+12)%12]; }
+function gongmang(p){ return [(p.z-p.g+10+12)%12,(p.z-p.g+11+12)%12]; }
+
+/* ================= 화면 ================= */
+const $=s=>document.querySelector(s);
+function fill(sel,from,to,fmt,val){const el=$(sel);el.innerHTML='';for(let i=from;i<=to;i++){const o=document.createElement('option');o.value=i;o.textContent=fmt(i);if(i===val)o.selected=true;el.appendChild(o);}}
+fill('#m',1,12,i=>i+'월',1); fill('#d',1,31,i=>i+'일',1);
+fill('#hh',0,23,i=>String(i).padStart(2,'0')+'시',12); fill('#mm',0,59,i=>String(i).padStart(2,'0')+'분',0);
+let cal='solar', sex='F';
+function seg(id,cb){document.querySelectorAll(id+' button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(b.dataset.v);});}
+seg('#cal',v=>{cal=v;$('#leapWrap').style.display=v==='lunar'?'flex':'none';});
+seg('#sex',v=>{sex=v;});
+$('#noTime').onchange=e=>{$('#hh').disabled=$('#mm').disabled=$('#adj').disabled=e.target.checked;};
+
+$('#go').onclick=()=>{
+  const o={y:+$('#y').value,m:+$('#m').value,d:+$('#d').value,h:+$('#hh').value,mi:+$('#mm').value,
+    lunar:cal==='lunar',leap:$('#leap').checked,noTime:$('#noTime').checked,adj:$('#adj').checked,sex};
+  if(!o.y||o.y<1900||o.y>2100){alert('태어난 연도를 1900~2100 사이로 넣어주세요.');return;}
+  let R; try{ R=getPillars(o); }catch(e){ alert('날짜를 다시 확인해주세요. (음력 날짜·윤달이 맞는지도 확인!)'); return; }
+  render(R,o);
+};
+
+function chBox(isG,i,me){
+  const e=isG?GE[i]:ZE[i];
+  return `<div class="ch e${e}${me?' me':''}"><div class="h">${isG?GAN[i]:ZHI[i]}</div><div class="k">${isG?GK[i]:ZK[i]} · ${EL[e]}</div></div>`;
+}
+const pill=t=>`<span class="pill" style="background:${TGCOLOR[TGCOL[t]]}">${t}</span>`;
+
+function render(R,o){
+  const P=R.pillars, A=analyze(P), me=A.me, D=DAY[GAN[me]];
+  const F=o.sex==='F', sx=F?'녀':'남';
+  const gwiin=GWIIN[me];
+
+  /* ---- 1. 만세력 표 ---- */
+  const cols=P.map((p,i)=>{
+    if(!p) return `<div class="col"><div class="cap">${GUNG[i].nm}</div><div class="tg">&nbsp;</div><div class="ch empty"><div class="h">?</div><div class="k">시간 모름</div></div><div class="ch empty"><div class="h">?</div><div class="k">&nbsp;</div></div><div class="tg">&nbsp;</div></div>`;
+    const tgG=i===2?'일간(나)':tenGod(me,p.g), tgZ=tenGod(me,ZBON[p.z]);
+    const jj=JJG[p.z].split('').map(c=>c).join(' ');
+    return `<div class="col"><div class="cap">${GUNG[i].nm}</div>
+      <div class="tg${i===2?' me':''}">${tgG}</div>${chBox(true,p.g,i===2)}${chBox(false,p.z,false)}<div class="tg">${tgZ}</div>
+      <div class="sub">지장간 <b>${jj}</b><br>12운성 <b>${unseong(me,p.z)}</b>${gwiin.includes(p.z)?'<br><span class="badge">천을귀인</span>':''}</div></div>`;
+  }).join('');
+  const gm=gongmang(P[2]);
+  const s=R.solar;
+
+  /* ---- 1. 기둥별 풀이 ---- */
+  const pz=P.map((p,i)=>{
+    if(!p) return `<div class="pz"><div class="pz-head"><span class="nm">시주</span><span class="gung">${GUNG[3].g}</span></div><p class="muted">태어난 시간을 몰라서 시주는 비워뒀어요.</p></div>`;
+    const lines=[];
+    if(i===2){
+      lines.push(`<div class="ln">${pill('일간')}<p><b>${GAN[p.g]} ${GK[p.g]}${EL[GE[p.g]]}</b> — 사주의 주인공, 바로 나예요. ${D.img}.</p></div>`);
+    } else {
+      const t=tenGod(me,p.g);
+      lines.push(`<div class="ln">${pill(t)}<p><span class="core">천간 ${GAN[p.g]} · ${TG[t].core}</span>${TG[t].p[i]}</p></div>`);
+    }
+    const tz=tenGod(me,ZBON[p.z]);
+    let extra='';
+    if(i===2){
+      if(F && ['정관','편관'].includes(tz)) extra=' 여성에게 관성은 남편의 별이라, 배우자 자리에 남편의 별이 앉아 있는 셈이에요. 배우자 덕이 있다고 봐요.';
+      if(!F && ['정재','편재'].includes(tz)) extra=' 남성에게 재성은 아내의 별이라, 배우자 자리에 아내의 별이 앉아 있는 셈이에요. 배우자 덕이 있다고 봐요.';
+    }
+    lines.push(`<div class="ln">${pill(tz)}<p><span class="core">지지 ${ZHI[p.z]} · ${TG[tz].core}</span>${TG[tz].p[i]}${extra}</p></div>`);
+    return `<div class="pz"><div class="pz-head"><span class="nm">${GUNG[i].nm} ${GAN[p.g]}${ZHI[p.z]}</span><span class="gung">${GUNG[i].g}</span></div>${lines.join('')}</div>`;
+  }).join('');
+
+  /* ---- 2. 일간 한 줄 ---- */
+  const mE=A.maxE;
+  let desc;
+  if(A.maxN>=3) desc=`${EL[mE]}${josa(mE,'이','가')} 많은`;
+  else desc=`${A.season}에 태어난`;
+  const oneLine=`${desc} ${GK[me]}${EL[A.meE]}${sx}`;
+  const grp=A.groupOf(mE);
+  const maxC=Math.max(...A.cnt,1);
+  const bars=A.cnt.map((c,i)=>`<div class="bar"><span class="t${i}" style="font-weight:700">${EL[i]} ${ELH[i]}</span><div class="track"><div class="fill" style="width:${c/maxC*100}%;background:${ELCOL[i]}"></div></div><span>${c}</span></div>`).join('');
+  let meaning = A.excess
+    ? `<p class="quote"><b>${A.excess.name}</b><br>${A.excess.txt}</p>`
+    : `<p class="quote">${A.maxN>=3?`${EL[mE]}(${ELH[mE]}) 기운이 많아 ${GROUPTXT[grp]}이 두드러지는 사주예요.`:`어느 한 기운에 쏠리지 않고 고르게 퍼진 편이에요. ${A.season}의 기운을 품고 있어요.`}</p>`;
+
+  /* ---- 3. 잘 맞는 사람 ---- */
+  const hap=HAP[me], hk=[me,hap].sort((a,b)=>a-b).map(i=>GAN[i]).join(''), H=HAPTXT[hk];
+  const spouseEl=F?A.rel.gwan:A.rel.jae;
+  const spouseStem=spouseEl*2+((me%2===0)?1:0);             // 정관/정재 = 음양 반대
+  const spouseName=F?'정관(남편의 별)':'정재(아내의 별)';
+  const yStem=A.yong*2+((me%2===0)?1:0);
+  const stampOf=i=>`<div class="stamp e${GE[i]}"><div class="h">${GAN[i]}</div><div class="k">${GK[i]}${EL[GE[i]]}</div></div>`;
+  let love=`<div class="match first">${stampOf(hap)}<div><span class="label">끌림 · ${H[0]}</span><h3>${GK[hap]}${EL[GE[hap]]} 일간 — ${DAY[GAN[hap]].img}</h3><p>${H[1]}${hap===spouseStem?` 게다가 ${GK[hap]}${EL[GE[hap]]}은 나에게 <b>${spouseName}</b>이라, 연애 케미와 결혼 궁합이 한 번에 맞는 상대예요.`:''}</p></div></div>`;
+  if(hap!==spouseStem) love+=`<div class="match">${stampOf(spouseStem)}<div><span class="label">결혼 · ${spouseName}</span><h3>${GK[spouseStem]}${EL[GE[spouseStem]]} 일간 — ${DAY[GAN[spouseStem]].img}</h3><p>내 사주에서 배우자를 뜻하는 기운을 타고난 사람이에요. 오래 함께할수록 안정감을 줘요.</p></div></div>`;
+  const people=`<div class="match first">${stampOf(yStem)}<div><span class="label">나를 채워주는 사람</span><h3>${GK[yStem]}${EL[GE[yStem]]} 일간 — ${DAY[GAN[yStem]].img}</h3><p>나에게 꼭 필요한 ${EL[A.yong]}(${ELH[A.yong]}) 기운을 타고난 사람이에요. ${DAY[GAN[yStem]].kw.join(', ')}이 돋보이는 사람 곁에 있으면 내 장점이 살아나요. 친구·동료·멘토로 두면 든든해요.</p></div></div>`;
+
+  /* ---- 4. 휴양지·아이템 ---- */
+  const Y=ELINFO[A.yong];
+
+  $('#result').innerHTML=`
+  <section class="card">
+    <div class="eyebrow"><span class="step">1</span>MY EIGHT CHARACTERS</div>
+    <h2>나의 사주 원국</h2>
+    <p class="muted" style="font-size:13px;margin-bottom:18px">양력 ${s.getYear()}.${s.getMonth()}.${s.getDay()}${o.noTime?' · 시간 모름':` · ${String(s.getHour()).padStart(2,'0')}:${String(s.getMinute()).padStart(2,'0')} 기준`} · ${F?'여':'남'}</p>
+    <div class="msr">${cols}</div>
+    <div class="meta">
+      <span>오행 ${A.cnt.map((c,i)=>`<b class="t${i}">${ELH[i]}${c}</b>`).join(' ')}</span>
+      <span>공망 <b>${ZHI[gm[0]]}${ZHI[gm[1]]}</b></span>
+      <span>천을귀인 <b>${gwiin.map(z=>ZHI[z]).join('')}</b></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="eyebrow"><span class="step">1</span>PILLAR BY PILLAR</div>
+    <h2>한 자리씩 풀어보기</h2>
+    <p class="muted" style="font-size:13.5px;margin-bottom:14px">각 글자가 나(일간)에게 어떤 관계인지가 '십성'이에요. 같은 십성이라도 어느 자리에 있느냐에 따라 의미가 달라져요.</p>
+    ${pz}
+  </section>
+
+  <section class="card">
+    <div class="eyebrow"><span class="step">2</span>WHO AM I</div>
+    <p class="hero">나는 <span class="t${A.meE}">${oneLine}</span></p>
+    <div class="bars">${bars}</div>
+    ${meaning}
+    <p>${D.txt}</p>
+    <p>나(${EL[A.meE]})의 힘은 <b>${A.level}</b>이고${A.missing.length?`, 사주에 <b>${A.missing.map(i=>EL[i]).join('·')}</b> 기운이 없어요`:'요'}. ${A.why}</p>
+    <div class="chips">${D.kw.map(k=>`<span class="chip"># ${k}</span>`).join('')}</div>
+  </section>
+
+  <section class="card">
+    <div class="eyebrow"><span class="step">3</span>MY PEOPLE</div>
+    <h2>나랑 잘 맞는 사람</h2>
+    <p class="muted" style="font-size:13.5px">상대의 '일간(태어난 날의 천간)'으로 봐요. 상대 생일을 이 페이지에 넣으면 일간을 바로 알 수 있어요.</p>
+    <div class="sec-title">연애로 보면</div>${love}
+    <div class="sec-title">사람으로 보면</div>${people}
+  </section>
+
+  <section class="card">
+    <div class="eyebrow"><span class="step">4</span>LUCKY PLACES & ITEMS</div>
+    <h2>나에게 좋은 휴양지와 아이템 — <span class="t${A.yong}">${EL[A.yong]} ${ELH[A.yong]}</span></h2>
+    <p class="muted">${EL[A.yong]}은 '${Y.need}'이에요. 이 기운을 가까이 둘수록 일이 잘 풀리고 마음이 편해져요.</p>
+    <div class="grid2">
+      <div class="mini"><b>잘 맞는 휴양지</b><ul class="list">${Y.trip.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+      <div class="mini"><b>곁에 두면 좋은 아이템</b><ul class="list">${Y.item.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+      <div class="mini"><b>행운의 색</b>${Y.color}</div>
+      <div class="mini"><b>좋은 방향</b>${Y.dir}</div>
+    </div>
+  </section>
+  <button class="again" onclick="window.scrollTo({top:0,behavior:'smooth'})">다른 생일로 보기</button>`;
+  $('#result').style.display='block';
+  $('#result').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
