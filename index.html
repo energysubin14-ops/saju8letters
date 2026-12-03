@@ -68,7 +68,8 @@
   input[type=text]{text-align:left}
   input:focus,select:focus{outline:0;border-bottom-color:var(--navy)}
   select:disabled{opacity:.35}
-  #y{width:70px}#m,#d,#hh,#mm{width:52px}
+  #y{width:62px}#m,#d,#hh,#mm{width:44px}
+  .inl{gap:4px}.inl .u{gap:2px}
   .chk{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;cursor:pointer;margin-right:14px}
   .chk input{appearance:none;-webkit-appearance:none;width:17px;height:17px;border:1.5px solid #9C8A6A;border-radius:2px;background:#fff;display:inline-grid;place-content:center;cursor:pointer}
   .chk input:checked{background:var(--navy);border-color:var(--navy)}
@@ -261,9 +262,43 @@
   .zc .h{font-family:var(--serif);font-weight:900;font-size:22px;line-height:1.2}.zc .k{font-size:11.5px;font-weight:700;color:var(--ink)}
 
   /* 온보딩 */
-  #onboard .frame{margin-top:14px}
-  #onboard .hero{padding:40px 18px 26px}
+  #sajuForm .hero{padding:40px 18px 26px}
+  .empty{text-align:center}.empty .ico{font-family:var(--serif);font-weight:900;font-size:44px;color:var(--gold);line-height:1}
 
+
+  .chipbar{position:sticky;top:57px;z-index:15;display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;background:linear-gradient(var(--page) 80%,transparent);scrollbar-width:none}
+  .chipbar::-webkit-scrollbar{display:none}
+  .chipbar button{flex:none;font-family:var(--serif);font-weight:700;font-size:14px;padding:7px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
+  .chipbar button.on{background:var(--navy);color:#F3E7CD;border-color:var(--navy)}
+  .steps3c{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .s3c{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:12px 6px;text-align:center}
+  .s3c.me{border-color:var(--gold);background:#F6EAD2}
+  .s3c .big{font-family:var(--serif);font-weight:900;font-size:30px;color:var(--navy);line-height:1.1}
+  .s3c b{display:block;font-family:var(--serif);font-size:14px}
+  .s3c p{font-size:11.5px;color:var(--muted);line-height:1.4;margin-top:2px}
+  .app-wrap .ohaeng .oh{padding:10px 2px}.app-wrap .oh .h{font-size:24px}.app-wrap .oh .k{font-size:11px}
+  .ten5{display:grid;grid-template-columns:34px repeat(5,1fr);gap:6px;align-items:stretch}
+  .rowlab{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--serif);font-weight:900;font-size:16px;color:var(--navy);background:var(--soft);border-radius:6px;line-height:1.2}
+  .rowlab small{font-family:var(--body);font-weight:500;font-size:9.5px;color:var(--muted);writing-mode:vertical-rl;margin-top:4px}
+  .tcc{display:flex;flex-direction:column;align-items:center;gap:1px;background:#FFFDF8;border:1px solid var(--line);border-radius:6px;padding:8px 2px 7px;cursor:pointer;font:inherit;color:inherit;position:relative}
+  .tcc .ic{width:44px;height:44px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .tcc .nm{font-family:var(--serif);font-weight:900;font-size:13px;margin-top:3px}
+  .tcc .sh{font-size:10.5px;color:var(--muted);line-height:1.3;text-align:center;word-break:keep-all}
+  .tcc.mine{border:2px solid var(--gold);background:#F6EAD2}
+  .tcc.mine::after{content:'나';position:absolute;top:-8px;right:-4px;background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:0 6px;border-radius:3px}
+
+  .basic1 .sec-head{margin-bottom:10px}
+  .bk{padding:16px 0;border-top:1px dashed var(--line)}
+  .bk:first-of-type{border-top:0;padding-top:4px}
+  .bk-t{font-family:var(--serif);font-weight:900;font-size:16px;color:var(--navy);margin-bottom:10px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .bk-t span{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--navy);color:#F3E7CD;font-size:11px;align-items:center;justify-content:center;flex:none}
+  .bk-t small{font-family:var(--body);font-weight:500;font-size:12px;color:var(--muted)}
+  .basic1 .cycle{font-size:12px;margin-top:8px}
+  .basic1 .twelve{grid-template-columns:repeat(6,1fr);gap:4px}
+  .basic1 .zc{padding:5px 1px}.basic1 .zc .h{font-size:18px}.basic1 .zc .k{font-size:10px}
+  .basic1 .tgg{gap:4px}
+  .basic1 .tgr{grid-template-columns:78px 1fr;padding:7px 10px;font-size:12.5px;gap:8px}
+  .basic1 .tgr b:first-child{font-size:12px}
   /* 세그먼트 */
   .seg2{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:4px;margin-bottom:14px}
   .seg2 button{border:0;background:none;font-family:var(--serif);font-weight:900;font-size:15px;color:var(--muted);padding:10px;border-radius:6px;cursor:pointer}
@@ -324,8 +359,14 @@
   @media (max-width:420px){.app-wrap .grid2{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
-<div id="onboard"><div class="app-wrap">
+<body class="app">
+
+
+<div id="app">
+  <header class="topbar"><div class="brand">여덟 글자 <i>命理</i></div><span class="me-chip" id="meChip"></span></header>
+  <main class="app-wrap">
+    <div class="tab" id="t-basic"></div>
+    <div class="tab" id="t-saju"><div id="sajuForm">
   <section class="frame hero">
     <svg class="mtn" viewBox="0 0 300 170" aria-hidden="true">
       <defs><linearGradient id="mg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E5C58" stop-opacity=".55"/><stop offset="1" stop-color="#5E5C58" stop-opacity="0"/></linearGradient>
@@ -367,14 +408,7 @@
       <p class="hint">입력한 정보는 저장되거나 전송되지 않아요. 계산은 모두 이 화면 안에서 해요.</p>
     </div>
   </section>
-<footer>재미로 보는 사주 유형 풀이예요. 정통 명리 상담을 대신하지 않아요.</footer>
-</div></div>
-
-<div id="app" style="display:none">
-  <header class="topbar"><div class="brand">여덟 글자 <i>命理</i></div><span class="me-chip" id="meChip"></span></header>
-  <main class="app-wrap">
-    <div class="tab" id="t-basic"></div>
-    <div class="tab" id="t-saju"></div>
+</div><div id="sajuView"></div></div>
     <div class="tab" id="t-match"></div>
     <div class="tab" id="t-reco"></div>
     <div class="tab" id="t-profile"></div>
@@ -9190,24 +9224,29 @@ function demoProfiles(){
 
 /* ================= 탭 ① 사주 기초 ================= */
 function renderBasic(C){
-  const howto=`<div class="steps3">
-      <div class="s3"><div class="big">4<small>기둥</small></div><b>태어난 연·월·일·시</b><p>네 시점이 각각 하나의 기둥이 돼요. 그래서 '사주(四柱)'.</p></div>
-      <div class="s3"><div class="big">8<small>글자</small></div><b>기둥마다 위아래 2글자</b><p>위는 하늘의 기운 '천간', 아래는 땅의 기운 '지지'. 4 × 2 = 여덟 글자.</p></div>
-      <div class="s3"><div class="big">1<small>글자 = 나</small></div><b>태어난 날의 윗글자</b><p>이 한 글자가 '일간', 바로 나예요. 일간이 열 가지라서 사주 유형도 열 가지.</p></div></div>`;
-  const oh=`<div class="ohaeng">${EL.map((e,i)=>`<div class="oh e${i}"><div class="h">${ELH[i]}</div><div class="k">${e}</div><div class="d">${OHD[i]}</div></div>`).join('')}</div>
-    <p class="cycle">서로 돕는 순서: 목 → 화 → 토 → 금 → 수 → 목<br>서로 누르는 관계: 목→토, 토→수, 수→화, 화→금, 금→목</p>`;
-  const ten=`<div class="ten">${[...GAN].map((c,i)=>`<div class="tc${C&&i===C.me?' mine':''}" data-type="${i}"><div class="pic">${svg(c,58)}</div><div class="hj t${GE[i]}">${c}</div><div class="nm2">${GK[i]}${EL[GE[i]]} · ${i%2?'음':'양'}</div><div class="sh">${SHORT[c]}</div><p>${DAY[c].kw.join(' · ')}</p></div>`).join('')}</div>
-    <p class="pairs-note">카드를 누르면 유형별 자세한 설명이 나와요.<br><b>양</b>은 크고 굵은 것, <b>음</b>은 작고 섬세한 것 — 병화는 큰 태양, 정화는 작은 촛불!</p>`;
+  const how=`<div class="steps3c">
+      <div class="s3c"><div class="big">4</div><b>기둥</b><p>태어난 연·월·일·시</p></div>
+      <div class="s3c"><div class="big">8</div><b>글자</b><p>기둥마다 위(천간)·아래(지지)</p></div>
+      <div class="s3c me"><div class="big">1</div><b>글자 = 나</b><p>태어난 날의 윗글자 '일간'</p></div></div>
+    <p class="cycle" style="margin:8px 0 10px">모든 글자는 아래 다섯 기운 중 하나예요</p>
+    <div class="ohaeng">${EL.map((e,i)=>`<div class="oh e${i}"><div class="h">${ELH[i]}</div><div class="k">${e} · ${['나무','불','흙','쇠','물'][i]}</div></div>`).join('')}</div>
+    <p class="cycle">돕는 순서: 목 → 화 → 토 → 금 → 수 → 목<br>누르는 관계: 목→토 · 토→수 · 수→화 · 화→금 · 금→목</p>
+`;
+  const row=yy=>[0,1,2,3,4].map(e=>{const i=e*2+yy, c=GAN[i];return `<button class="tcc${C&&i===C.me?' mine':''}" data-type="${i}"><span class="ic">${svg(c,40)}</span><span class="nm t${GE[i]}">${GK[i]}${EL[GE[i]]}</span><span class="sh">${SHORT[c]}</span></button>`;}).join('');
+  const ten=`<div class="ten5"><div class="rowlab">양<small>크고 굵은</small></div>${row(0)}<div class="rowlab">음<small>작고 섬세한</small></div>${row(1)}</div>
+    <p class="cycle">같은 줄 위아래가 짝이에요 — 병화는 큰 태양, 정화는 작은 촛불!<br>카드를 누르면 자세한 설명이 나와요.</p>`;
   const zz=`<div class="twelve">${[...ZHI].map((c,i)=>`<div class="zc e${ZE[i]}"><div class="h">${c}</div><div class="k">${ZK[i]} · ${TTI[i]}</div></div>`).join('')}</div>
     <p class="cycle">지지는 띠와 같은 글자예요. 태어난 해의 지지가 바로 내 띠!</p>`;
   const tg=`<div class="tgg">${TGG.map((t,i)=>`<div class="tgr"><b style="color:${TGCOLOR[i]}">${t[0]}</b><span><b>${t[1]}</b> — ${t[2]}</span></div>`).join('')}</div>
-    <p class="cycle">만세력 글자 위아래에 붙은 '정관', '편인' 같은 말이 십성이에요. 음양이 같으면 '편', 다르면 '정'.</p>`;
-  $('#t-basic').innerHTML=sec('기초 01','여덟 글자, 이렇게 읽어요','만세력이 어려웠다면 이것만 알면 돼요',howto)+
-    sec('기초 02','모든 글자는 다섯 기운 중 하나','오행 — 나무, 불, 흙, 쇠, 물',oh)+
-    sec('기초 03','열 가지 사주 유형','태어난 날의 윗글자(일간)가 내 유형을 정해요',ten)+
-    sec('기초 04','땅의 열두 글자','지지 12자',zz)+
-    sec('기초 05','십성 — 다른 글자는 나에게 어떤 존재?','',tg);
-  $$('#t-basic .tc').forEach(el=>el.onclick=()=>openType(+el.dataset.type));
+    <p class="cycle">만세력 글자 위아래의 '정관', '편인' 같은 말이 십성이에요.<br>음양이 같으면 '편', 다르면 '정'.</p>`;
+  $('#t-basic').innerHTML=`<section class="frame basic1">
+    <div class="sec-head"><div class="no">기초</div><h2>3분 만에 보는 사주 기초</h2></div>
+    <div class="bk"><div class="bk-t"><span>1</span>여덟 글자, 이렇게 읽어요</div>${how}</div>
+    <div class="bk"><div class="bk-t"><span>2</span>열 가지 사주 유형 <small>태어난 날의 윗글자(일간)가 내 유형</small></div>${ten}</div>
+    <div class="bk"><div class="bk-t"><span>3</span>땅의 열두 글자 · 지지</div>${zz}</div>
+    <div class="bk"><div class="bk-t"><span>4</span>십성 · 다른 글자는 나에게 어떤 존재?</div>${tg}</div>
+  </section>`;
+  $$('#t-basic [data-type]').forEach(el=>el.onclick=()=>openType(+el.dataset.type));
 }
 function openType(i){
   const c=GAN[i], hp=HAP[i], hk=[i,hp].sort((a,b)=>a-b).map(x=>GAN[x]).join('');
@@ -9287,7 +9326,7 @@ function renderSaju(C){
   }).join('');
   const deepHTML=`<details class="deep"><summary>한 자리씩 자세히 보기 ▾</summary>${pz}</details>`;
 
-  $('#t-saju').innerHTML=sec('내 사주 01',`${who}의 여덟 글자`,'네 가지 기둥에 담긴 나의 운명',chartHTML)+
+  $('#sajuView').innerHTML=sec('내 사주 01',`${who}의 여덟 글자`,'네 가지 기둥에 담긴 나의 운명',chartHTML)+
     sec('내 사주 02',`${p.name?p.name+'님은':'나는'} 이런 사람`,'',typeHTML)+
     sec('내 사주 03','운명의 상대, 언제 어디서?','',timingHTML)+
     sec('내 사주 04','여덟 글자, 한 자리씩','각 글자가 나에게 어떤 의미인지',deepHTML);
@@ -9385,7 +9424,7 @@ function renderProfile(C){
     <p class="hint">지금은 이 기기에만 저장돼요. 서버를 연결하면 실제 매칭에 쓰여요.</p>`)+
   sec('관심','받은 관심 · 보낸 관심','',`<p class="muted" style="text-align:center">아직 없어요. 실제 매칭이 열리면 여기에 표시돼요.</p>`)+
   `<div class="small-links"><button id="resetAll">내 정보 모두 지우기</button></div><footer>재미로 보는 사주 유형 풀이예요. 정통 명리 상담을 대신하지 않아요.</footer>`;
-  $('#editBirth').onclick=()=>showOnboard(p);
+  $('#editBirth').onclick=()=>showForm(p);
   $('#saveProf').onclick=()=>{Object.assign(p,{region:$('#pRegion').value.trim(),job:$('#pJob').value.trim(),intro:$('#pIntro').value.trim(),showLove:$('#pLove').checked,showPeople:$('#pPeople').checked});Store.save(p);toast('저장했어요');};
   $('#resetAll').onclick=()=>{if(confirm('이 기기에 저장된 내 정보를 모두 지울까요?')){Store.clear();location.reload();}};
 }
@@ -9398,23 +9437,37 @@ function go(tab){
   window.scrollTo(0,0);
 }
 $$('.tabbar button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
-document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)go(t.dataset.go);});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){go(t.dataset.go);if(t.dataset.go==='saju'&&!CUR)$('#nm').focus();}});
 
 function startApp(p,firstTab){
-  let C; try{ C=computeAll(p); }catch(e){ console.error(e); showOnboard(p); return; }
+  let C; try{ C=computeAll(p); }catch(e){ console.error(e); showForm(p); return; }
   CUR=C;
-  $('#onboard').style.display='none'; $('#app').style.display='block'; document.body.classList.add('app');
+  $('#sajuForm').style.display='none'; $('#sajuView').style.display='block';
   $('#meChip').textContent=`${p.name?p.name+' · ':''}${typeName(C.me,p.sex)}`;
   renderBasic(C); renderSaju(C); renderMatch(C); renderReco(C); renderProfile(C);
   go(firstTab||'saju');
 }
-function showOnboard(p){
-  $('#app').style.display='none'; $('#onboard').style.display='block'; document.body.classList.remove('app');
+function emptyState(title){
+  return sec('',title,'',`<div class="empty"><div class="ico">八</div><p style="margin-top:10px">생일만 넣으면 바로 볼 수 있어요.</p><button class="btn" data-go="saju">내 여덟 글자 입력하기</button></div>`);
+}
+function startEmpty(){
+  CUR=null;
+  $('#meChip').textContent='생일 입력 전';
+  renderBasic(null);
+  $('#sajuView').innerHTML='';
+  $('#t-match').innerHTML=emptyState('나와 잘 맞는 사람을 찾으려면');
+  $('#t-reco').innerHTML=emptyState('나에게 맞는 기운을 알려면');
+  $('#t-profile').innerHTML=emptyState('내 프로필을 만들려면')+`<footer>재미로 보는 사주 유형 풀이예요. 정통 명리 상담을 대신하지 않아요.</footer>`;
+  showForm(null);
+}
+function showForm(p){
+  $('#sajuForm').style.display='block'; $('#sajuView').style.display='none';
+  $('#cancelEdit').style.display=CUR?'block':'none';
   if(p){ $('#nm').value=p.name||''; $('#y').value=p.y; $('#m').value=p.m; $('#d').value=p.d; $('#hh').value=p.h; $('#mm').value=p.mi;
     document.querySelector(`input[name=sex][value=${p.sex}]`).checked=true; document.querySelector(`input[name=cal][value=${p.lunar?'lunar':'solar'}]`).checked=true;
     $('#leap').checked=!!p.leap; $('#noTime').checked=!!p.noTime; $('#adj').checked=p.adj!==false; $('#leapWrap').style.display=p.lunar?'inline-flex':'none';
-    $('#hh').disabled=$('#mm').disabled=!!p.noTime; $('#cancelEdit').style.display='block'; }
-  window.scrollTo(0,0);
+    $('#hh').disabled=$('#mm').disabled=!!p.noTime; }
+  go('saju');
 }
 
 /* 온보딩 폼 */
@@ -9422,7 +9475,7 @@ fill('#m',1,12,i=>i,1); fill('#d',1,31,i=>i,1);
 fill('#hh',0,23,i=>String(i).padStart(2,'0'),12); fill('#mm',0,59,i=>String(i).padStart(2,'0'),0);
 $$('input[name=cal]').forEach(r=>r.onchange=()=>{$('#leapWrap').style.display=document.querySelector('input[name=cal]:checked').value==='lunar'?'inline-flex':'none';});
 $('#noTime').onchange=e=>{$('#hh').disabled=$('#mm').disabled=e.target.checked;};
-$('#cancelEdit').onclick=()=>{if(CUR)startApp(CUR.p,'profile');};
+$('#cancelEdit').onclick=()=>{if(CUR){$('#sajuForm').style.display='none';$('#sajuView').style.display='block';go('profile');}};
 $('#go').onclick=()=>{
   const old=Store.load()||{};
   const p={...old,name:$('#nm').value.trim(),y:+$('#y').value,m:+$('#m').value,d:+$('#d').value,h:+$('#hh').value,mi:+$('#mm').value,
@@ -9436,7 +9489,7 @@ $('#go').onclick=()=>{
 
 /* 시작 */
 const saved=Store.load();
-if(saved&&saved.y) startApp(saved,'saju'); else showOnboard(null);
+if(saved&&saved.y) startApp(saved,'saju'); else startEmpty();
 </script>
 </body>
 </html>
