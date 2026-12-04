@@ -370,6 +370,7 @@
   .policy h3{font-family:var(--serif);font-weight:900;font-size:20px}
   .policy h4{font-family:var(--serif);font-size:15px;color:var(--navy);margin-top:14px}
   .policy p{font-size:14px;margin-top:2px}
+  .sync{text-align:center;font-size:13.5px;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:10px 0;word-break:break-all}
   /* 세그먼트 */
   .seg2{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:4px;margin-bottom:14px}
   .seg2 button{border:0;background:none;font-family:var(--serif);font-weight:900;font-size:15px;color:var(--muted);padding:10px;border-radius:6px;cursor:pointer}
@@ -9927,10 +9928,21 @@ const personRow=s=>({nickname:(s.name||'').slice(0,20)||null,sex:s.sex,birth_y:s
 const personFrom=r=>({sid:r.id,name:r.nickname||'',sex:r.sex,y:r.birth_y,m:r.birth_m,d:r.birth_d,h:r.birth_h??12,mi:r.birth_mi??0,noTime:r.no_time,lunar:r.lunar,leap:false,adj:true});
 
 let pushTimer=null;
+let SYNC='';
+function setSync(s){SYNC=s;const el=document.getElementById('syncStatus');if(el)el.innerHTML=s;}
+async function pushNow(p){
+  if(!sb||!USER) return;
+  if(!p||!p.y){setSync('⚠️ 아직 생일 정보가 없어요. 내 사주 탭에서 먼저 입력해주세요.');return;}
+  if(!(p.consent&&p.consent.privacy)){setSync('⚠️ 개인정보 동의 기록이 없어요. 내 사주 탭 → 생일 정보 수정에서 동의 후 다시 저장해주세요.');return;}
+  setSync('저장 중…');
+  const {error}=await sb.from('profiles').upsert(toRow(p));
+  if(error){console.error(error);setSync(`❌ 저장 실패: ${error.message}${error.details?' · '+error.details:''}${error.hint?' · '+error.hint:''}${error.code?' ('+error.code+')':''}`);toast('서버 저장 실패');}
+  else setSync('✅ 계정에 저장됨 · '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}));
+}
 function pushProfile(p){
-  if(!sb||!USER||!p||!p.y||!(p.consent&&p.consent.privacy)) return;
+  if(!sb||!USER) return;
   clearTimeout(pushTimer);
-  pushTimer=setTimeout(async()=>{const {error}=await sb.from('profiles').upsert(toRow(p)); if(error){console.error(error);toast('서버 저장 실패: '+ERR_KO(error.message));}},400);
+  pushTimer=setTimeout(()=>pushNow(p),400);
 }
 async function pushPerson(s){
   if(!sb||!USER) return s;
@@ -9945,7 +9957,7 @@ async function pullFromServer(){
   const {data,error}=await sb.from('profiles').select('*').eq('id',USER.id).maybeSingle();
   if(error){console.error(error);toast('서버에서 불러오기 실패');return;}
   if(data){ const p={...(local||{}),...fromRow(data)}; Store.save(p); startApp(p, CUR?currentTab():'saju'); }
-  else if(local&&local.y){ pushProfile(local); toast('내 정보를 계정에 저장했어요'); }
+  else { await pushNow(local); }
   // 내 사람들: 기기에만 있던 사람은 올리고, 서버 목록으로 맞추기
   const loc=PeopleStore.load();
   for(const s of loc.filter(x=>!x.sid)){ await pushPerson(s); }
@@ -9970,8 +9982,9 @@ async function initAuth(){
 function authHTML(){
   if(!sb) return '';
   if(USER) return sec('계정','로그인됨','',`<p style="text-align:center"><b>${USER.email}</b></p>
+    <p class="sync" id="syncStatus">${SYNC||'저장 상태 확인 중…'}</p>
     <p class="hint">내 정보와 저장한 사람들이 계정에 저장돼서, 다른 기기에서도 그대로 볼 수 있어요.</p>
-    <button class="btn line" id="logoutBtn">로그아웃</button>`);
+    <button class="btn" id="syncBtn">지금 계정에 저장하기</button><button class="btn line" id="logoutBtn">로그아웃</button>`);
   return sec('계정','로그인 · 회원가입','로그인하면 폰을 바꿔도 내 정보가 그대로 남아요',`
     <div class="form2">
       <div class="frow"><label for="aEmail">이메일</label><input type="text" id="aEmail" inputmode="email" autocomplete="email" placeholder="you@example.com"></div>
@@ -9982,6 +9995,7 @@ function authHTML(){
 }
 function bindAuth(){
   if(!sb) return;
+  const sy=$('#syncBtn'); if(sy) sy.onclick=()=>pushNow(Store.load());
   const lo=$('#logoutBtn'); if(lo) lo.onclick=async()=>{await sb.auth.signOut();USER=null;toast('로그아웃했어요');if(CUR)renderProfile(CUR);};
   const li=$('#loginBtn'), su=$('#signupBtn'); if(!li) return;
   const vals=()=>({email:$('#aEmail').value.trim(),password:$('#aPw').value});
