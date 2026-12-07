@@ -438,6 +438,20 @@
   .nx-ar{color:var(--gold);font-weight:900}
   .chk.agree.pool{margin-top:6px}.chk.agree .opt{color:var(--navy)}.chk.agree .hl{color:var(--red)}
   .chk.agree.all{font-family:var(--serif);font-weight:900;font-size:15.5px;color:var(--navy);padding-bottom:8px;margin-bottom:2px;border-bottom:1px solid var(--line)}.chk.agree.all small{font-family:var(--body);font-weight:500;font-size:12px;color:var(--muted)}
+
+  .allbox{display:flex;align-items:center;gap:12px;background:var(--navy);color:#F3E7CD;border-radius:8px;padding:14px 14px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--gold)}
+  .allbox input{position:absolute;opacity:0;width:0;height:0}
+  .ab-ck{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--gold2);display:flex;align-items:center;justify-content:center;transition:.15s}
+  .allbox input:checked+.ab-ck{background:var(--gold);border-color:var(--gold)}
+  .allbox input:checked+.ab-ck::after{content:'';width:11px;height:6px;border:3px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-2px)}
+  .ab-tx b{display:block;font-family:var(--serif);font-weight:900;font-size:18px;color:#fff}
+  .ab-tx small{display:block;font-size:12.5px;opacity:.9}.ab-tx em{font-style:normal;color:#F5C9A0;font-weight:700}
+  .ab-tx .ab-perk{color:var(--gold2);font-size:12px;margin-top:2px}
+  .indiv{margin-top:6px}
+  .indiv summary{list-style:none;cursor:pointer;font-size:12.5px;color:var(--muted);text-align:center;padding:6px}
+  .indiv summary::-webkit-details-marker{display:none}
+  .indiv[open] summary{margin-bottom:6px}
+  .indiv .chk.agree{font-size:13px}
   /* 세그먼트 */
   .seg2{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:4px;margin-bottom:14px}
   .seg2 button{border:0;background:none;font-family:var(--serif);font-weight:900;font-size:15px;color:var(--muted);padding:10px;border-radius:6px;cursor:pointer}
@@ -544,9 +558,11 @@
         <div class="inl"><label class="chk"><input type="radio" name="cal" value="solar" checked> 양력</label><label class="chk"><input type="radio" name="cal" value="lunar"> 음력</label><label class="chk" id="leapWrap" style="display:none"><input type="checkbox" id="leap"> 윤달</label></div></div>
       <div class="opts"><label class="chk" title="한국 표준시는 실제 태양 시각보다 약 30분 빨라서, 사주에서는 보통 30분을 빼고 봐요."><input type="checkbox" id="adj" checked> 한국 시간 보정 (−30분)</label></div>
       <div class="consent">
-        <label class="chk agree all"><input type="checkbox" id="agreeAll"> <span>전체 동의하기 <small>(필수 + 선택)</small></span></label>
-        <label class="chk agree"><input type="checkbox" id="agree"> <span><b>[필수]</b> 개인정보 수집·이용에 동의해요</span></label>
-        <details class="cdet"><summary>자세히 보기</summary>
+        <label class="allbox"><input type="checkbox" id="agreeAll"><span class="ab-ck"></span>
+          <span class="ab-tx"><b>전체 동의하기</b><small>개인정보 수집·이용 + <em>매칭 후보 등록 💌</em></small><small class="ab-perk">매칭이 열리면 나와 잘 맞는 사람을 먼저 추천받아요</small></span></label>
+        <details class="indiv"><summary>항목별로 선택하기 ▾</summary>
+          <label class="chk agree"><input type="checkbox" id="agree"> <span><b>[필수]</b> 개인정보 수집·이용에 동의해요</span></label>
+          <details class="cdet"><summary>자세히 보기</summary>
           <ul><li>수집 항목: 성별, 생년월일, 양력/음력 · 선택: 이름(또는 닉네임), 태어난 시간</li>
           <li>이용 목적: 사주 풀이 결과 저장과 다시 보기, 서비스 개선을 위한 통계, (매칭 공개에 따로 동의한 경우) 매칭 추천</li>
           <li>저장 위치: 서버(Supabase)에 저장되고, 보안 규칙으로 <b>본인만</b> 볼 수 있어요</li>
@@ -554,8 +570,9 @@
           <li>만 14세 미만은 서버에 저장하지 않고 이 기기에만 저장해요</li>
           <li>동의하지 않을 수 있지만, 이 경우 사주 풀이와 궁합을 이용할 수 없어요.</li></ul>
           <button type="button" class="linkbtn" data-policy>개인정보처리방침 보기</button></details>
-        <label class="chk agree pool"><input type="checkbox" id="agreePool"> <span><b class="opt">[선택]</b> 나중에 매칭이 열리면, <b class="hl">나와 잘 맞는 사람</b>에게 추천받을래요 💌</span></label>
-        <p class="cdet" style="margin-top:-2px">매칭 후보로 등록돼요. 지금 다른 사람에게 보이는 정보는 없고, 매칭이 열릴 때 다시 한번 공개 여부를 물어봐요. 언제든 프로필에서 취소할 수 있어요.</p>
+          <label class="chk agree pool"><input type="checkbox" id="agreePool"> <span><b class="opt">[선택]</b> 나중에 매칭이 열리면, 나와 잘 맞는 사람에게 추천받을래요</span></label>
+          <p class="cdet" style="margin-top:-2px">지금 다른 사람에게 보이는 정보는 없고, 매칭이 열릴 때 다시 한번 공개 여부를 물어봐요. 언제든 프로필에서 취소할 수 있어요.</p>
+        </details>
       </div>
       <button class="go" id="go">내 여덟 글자 보기</button><button class="btn line" id="cancelEdit" style="display:none">취소</button>
       <p class="hint">회원가입 없이 바로 볼 수 있어요. 입력한 정보는 내 기록으로 안전하게 저장되고, 본인만 볼 수 있어요.</p><button type="button" class="linkbtn" style="display:block;margin:6px auto 0" data-go="profile">이미 계정이 있어요 · 로그인</button>
@@ -10151,6 +10168,13 @@ $('#go').onclick=()=>{
     sex:document.querySelector('input[name=sex]:checked').value};
   if(!p.y||p.y<1900||p.y>2100){alert('태어난 연도를 1900~2100 사이로 넣어주세요.');return;}
   if(!$('#agree').checked){toast('개인정보 수집·이용에 동의해주세요');$('#agree').closest('.consent').classList.add('shake');setTimeout(()=>$('.consent').classList.remove('shake'),500);return;}
+  if(!$('#agreePool').checked&&!window.__poolAsked){ window.__poolAsked=true;
+    openSheet(`<div style="text-align:center"><div style="font-size:40px">💌</div><h3 style="font-family:var(--serif);font-weight:900;font-size:21px;margin:6px 0">잠깐! 매칭 후보로 등록할까요?</h3>
+      <p>매칭이 열리면 <b>나와 궁합이 잘 맞는 사람</b>을 먼저 추천해드려요.</p><p class="muted" style="font-size:13px;margin-top:6px">지금 다른 사람에게 보이는 정보는 없어요. 언제든 프로필에서 취소할 수 있어요.</p></div>
+      <button class="go" id="poolYes">등록하고 내 사주 보기</button><button class="btn line" id="poolNo">다음에 할게요</button>`);
+    $('#poolYes').onclick=()=>{$('#agreePool').checked=true;$('#agreeAll').checked=$('#agree').checked;closeSheet();$('#go').click();};
+    $('#poolNo').onclick=()=>{closeSheet();$('#go').click();};
+    return; }
   p.consent={...(old.consent||{}),privacy:old.consent&&old.consent.privacy||new Date().toISOString()};
   p.matchPool=$('#agreePool').checked; p.consent.pool=p.matchPool?(old.consent&&old.consent.pool||new Date().toISOString()):null;
   if(typeof Solar==='undefined'){alert('계산 엔진을 불러오지 못했어요. 새로고침 후 다시 해주세요.');return;}
