@@ -473,6 +473,9 @@
   .inb{display:flex;gap:10px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:#FFFDF8;border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;cursor:default}
   .inb.btn-like{cursor:pointer}.inb .avatar{width:44px;height:44px;flex:none}.inb small{color:var(--muted);font-size:12px}.inb p{font-size:13px}
   .btn:disabled{opacity:.6;cursor:default}
+  .mycontact{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:12px}
+  .mc-row{display:flex;align-items:center;gap:8px;font-size:14px}.mc-row span{color:var(--muted);flex:none}.mc-row b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mc-edit input{margin-top:8px;text-align:left}
   /* 세그먼트 */
   .seg2{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:4px;margin-bottom:14px}
   .seg2 button{border:0;background:none;font-family:var(--serif);font-weight:900;font-size:15px;color:var(--muted);padding:10px;border-radius:6px;cursor:pointer}
@@ -9977,12 +9980,18 @@ function renderMatch(C){
 
   $('#t-match').innerHTML=head+intro+calc+savedHTML+
     (C.p.matchOpen
-      ? sec('실제 회원',matchMode==='love'?'나와 잘 맞는 사람':'나를 채워주는 사람','궁합 높은 순서 · 관심을 서로 보내면 매칭돼요',`<div id="realList"></div>`)+
+      ? sec('실제 회원',matchMode==='love'?'나와 잘 맞는 사람':'나를 채워주는 사람','궁합 높은 순서 · 관심을 서로 보내면 매칭돼요',
+          `<div class="mycontact"><div class="mc-row"><span>💌 내 연락 수단</span><b id="mcVal">${C.p.contact||'아직 없어요'}</b><button class="linkbtn" id="mcEdit">${C.p.contact?'수정':'추가'}</button></div>
+           <div class="mc-edit" id="mcBox" style="display:none"><input type="text" id="mcInput" maxlength="100" placeholder="인스타 아이디 또는 오픈채팅 링크" value="${C.p.contact||''}"><button class="btn" id="mcSave" style="margin-top:8px">저장</button></div>
+           <p class="cdet" style="margin:4px 0 0 0">매칭이 성사된 사람에게만 보여요.</p></div><div id="realList"></div>`)+
         `<details class="deep" style="margin-bottom:14px"><summary>예시 프로필 보기 (화면 시안) ▾</summary><div class="demo-note">실제 사람이 아닌 <b>예시 프로필</b>이에요.</div><div class="plist">${cards}</div></details>`
       : gateHTML(C,list));
 
   $$('#t-match .seg2 button').forEach(b=>b.onclick=()=>{matchMode=b.dataset.mode;renderMatch(C);});
-  if(!C.p.matchOpen) bindGate(C); else renderReal(C);
+  if(!C.p.matchOpen) bindGate(C); else { renderReal(C);
+    $('#mcEdit').onclick=()=>{const b=$('#mcBox');b.style.display=b.style.display==='none'?'block':'none';if(b.style.display==='block')$('#mcInput').focus();};
+    $('#mcSave').onclick=()=>{C.p.contact=$('#mcInput').value.trim();Store.save(C.p);$('#mcVal').textContent=C.p.contact||'아직 없어요';$('#mcEdit').textContent=C.p.contact?'수정':'추가';$('#mcBox').style.display='none';toast('연락 수단을 저장했어요');renderProfile(C);};
+  }
   $$('#t-match [data-k]').forEach(b=>b.onclick=()=>openPerson(C,D[+b.dataset.k]));
   $$('#t-match [data-saved]').forEach(b=>b.onclick=()=>{const s=PeopleStore.load()[+b.dataset.saved];const O=computeAll(s);openSheet(deepHTML(C,O,s.name,s.sex,matchMode));});
   $$('#t-match [data-del]').forEach(b=>b.onclick=()=>{const a=PeopleStore.load();if(confirm(`${a[+b.dataset.del].name||'이 사람'}을(를) 목록에서 지울까요?`)){deletePerson(a[+b.dataset.del]);a.splice(+b.dataset.del,1);PeopleStore.save(a);renderMatch(C);}});
