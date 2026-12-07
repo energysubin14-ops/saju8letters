@@ -371,6 +371,73 @@
   .policy h4{font-family:var(--serif);font-size:15px;color:var(--navy);margin-top:14px}
   .policy p{font-size:14px;margin-top:2px}
   .sync{text-align:center;font-size:13.5px;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:10px 0;word-break:break-all}
+
+  .celeb{background:linear-gradient(135deg,#F6EAD2,#FBF8F0);border:1px solid var(--gold2);border-radius:8px;padding:14px 14px 10px;margin:16px 0 4px}
+  .celeb-t{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--navy);margin-bottom:8px}
+  .celeb-t b{color:var(--red)}
+  .celeb-t.sub{font-size:13.5px;margin:12px 0 6px;color:var(--muted)}
+  .cchips{display:flex;flex-wrap:wrap;gap:6px}
+  .cchip{display:inline-flex;align-items:baseline;gap:4px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:3px 11px}
+  .cchip b{font-family:var(--serif);font-weight:900;font-size:14px}.cchip small{font-size:11px;color:var(--muted)}
+  .celeb-n{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.5}
+  .celeb-line{text-align:center;font-size:14px;margin-top:14px;background:var(--soft);border-radius:6px;padding:8px}
+
+  .celeb-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .celeb-lv{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .celeb-lv b{font-family:var(--serif);font-weight:900;font-size:16px;color:var(--navy)}
+  .lv{font-size:11.5px;font-weight:700;color:#fff;background:var(--red);border-radius:3px;padding:0 7px}
+  .lv.soft{background:var(--gold)}
+  .ilju-mini{display:inline-flex;flex-direction:column;border:1px solid var(--gold2);border-radius:4px;overflow:hidden;flex:none}
+  .ilju-mini i{font-style:normal;font-family:var(--serif);font-weight:900;font-size:13px;width:26px;text-align:center;line-height:1.5;color:#C9BBA0;background:#fff}
+  .ilju-mini i.on{color:#fff;background:var(--navy)}
+  .celeb-ex{font-size:12.5px;color:var(--muted);line-height:1.5;margin:4px 0 8px}
+  .celeb-ex b{color:var(--ink)}
+
+  .pz-intro{font-size:13.5px;color:var(--muted);text-align:center;background:var(--soft);border-radius:6px;padding:10px;margin-bottom:6px}
+  .pz-intro b{color:var(--ink)}
+  .pz.me{background:#F6EAD2;border:1.5px solid var(--gold);border-radius:8px;padding:14px 12px;margin:8px 0}
+  .pzh{display:flex;align-items:center;gap:12px}
+  .pzi{flex:none;width:40px;height:40px;border-radius:50%;background:var(--soft);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:20px}
+  .pzh>div:nth-child(2){flex:1;min-width:0}
+  .pzk{font-family:var(--serif);font-weight:900;font-size:17px;color:var(--navy)}
+  .pzk span{font-family:var(--body);font-weight:700;font-size:14px;color:var(--red);margin-left:4px}
+  .pzr{font-size:12.5px;color:var(--muted)}.pzr em{font-style:normal;font-size:11.5px;background:var(--soft);border-radius:8px;padding:0 6px;margin-left:4px}
+  .pzg{flex:none;display:flex;flex-direction:column;border:1px solid var(--gold2);border-radius:6px;overflow:hidden;background:#fff}
+  .pzg b{font-family:var(--serif);font-weight:900;font-size:18px;width:34px;text-align:center;line-height:1.45}
+  .pzg b+b{border-top:1px dashed var(--line)}
+  .pzn{font-size:12px;color:var(--gold);margin-top:6px}
+
+  .face{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:start;padding:14px 0;border-top:1px dashed var(--line)}
+  .face:first-of-type{border-top:0}
+  .face-pic{position:relative;text-align:center}
+  .face-pic svg{border-radius:14px;border:1px solid var(--gold2);display:block;margin:0 auto}
+  .face-tag{display:inline-block;margin-top:6px;font-family:var(--serif);font-weight:900;font-size:13px;color:#fff;background:var(--red);padding:1px 10px;border-radius:12px}
+  .face-info h3{font-family:var(--serif);font-weight:900;font-size:18px;margin:2px 0 6px}
+  .face-list{list-style:none;display:flex;flex-direction:column;gap:3px;font-size:13.5px}
+  .face-list{gap:8px!important;margin-top:10px}.face-list li{line-height:1.6}
+  .face-list b{display:block;color:var(--gold);font-family:var(--serif);font-size:12.5px}
+  .face-pair{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:14px 0 4px;text-align:center}
+  .face-pair>div{display:flex;flex-direction:column;align-items:center;gap:4px}.face-pair svg{border-radius:12px;border:1px solid var(--gold2)}
+  .face-pair span{font-family:var(--serif);font-weight:900;font-size:13px}
+  .face-pair p{width:100%;font-size:13.5px;color:var(--muted)}
+  @media (max-width:420px){.face-info .chips{justify-content:center}.face{grid-template-columns:1fr;text-align:center}.face-list{text-align:left;max-width:300px;margin:0 auto}}
+
+  .tabbar button.dot::after{content:'';position:absolute;top:7px;left:calc(50% + 9px);width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--card);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+  .coach{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:40;width:min(92vw,420px);background:var(--navy);color:#F3E7CD;border-radius:10px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);text-align:center;cursor:pointer;animation:up .3s ease}
+  .coach::after{content:'';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);border:8px solid transparent;border-top-color:var(--navy);border-bottom:0}
+  .coach b{display:block;font-family:var(--serif);font-size:15px}.coach span{font-size:12.5px;opacity:.85}
+  .teaser{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:var(--navy);border:0;border-radius:8px;padding:10px 14px;margin-top:14px;cursor:pointer}
+  .teaser .tz-pic svg{border-radius:10px;display:block}
+  .teaser b{display:block;font-family:var(--serif);font-size:15px;color:#F3E7CD}.teaser small{font-size:12px;color:var(--gold2)}
+  .next{display:flex;flex-direction:column;gap:8px}
+  .nx{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:#FFFDF8;border:1px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer}
+  .nx:hover{border-color:var(--gold)}
+  .nx-ic{flex:none;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#F3E7CD;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:900;font-size:17px}
+  .nx-tx{flex:1;min-width:0}.nx-tx small{display:block;font-size:11px;color:var(--gold);font-weight:700}.nx-tx b{display:block;font-family:var(--serif);font-size:15px}.nx-tx em{font-style:normal;font-size:12.5px;color:var(--muted)}
+  .nx-ar{color:var(--gold);font-weight:900}
+  .chk.agree.pool{margin-top:6px}.chk.agree .opt{color:var(--navy)}.chk.agree .hl{color:var(--red)}
+  .chk.agree.all{font-family:var(--serif);font-weight:900;font-size:15.5px;color:var(--navy);padding-bottom:8px;margin-bottom:2px;border-bottom:1px solid var(--line)}.chk.agree.all small{font-family:var(--body);font-weight:500;font-size:12px;color:var(--muted)}
   /* 세그먼트 */
   .seg2{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:4px;margin-bottom:14px}
   .seg2 button{border:0;background:none;font-family:var(--serif);font-weight:900;font-size:15px;color:var(--muted);padding:10px;border-radius:6px;cursor:pointer}
@@ -477,16 +544,21 @@
         <div class="inl"><label class="chk"><input type="radio" name="cal" value="solar" checked> 양력</label><label class="chk"><input type="radio" name="cal" value="lunar"> 음력</label><label class="chk" id="leapWrap" style="display:none"><input type="checkbox" id="leap"> 윤달</label></div></div>
       <div class="opts"><label class="chk" title="한국 표준시는 실제 태양 시각보다 약 30분 빨라서, 사주에서는 보통 30분을 빼고 봐요."><input type="checkbox" id="adj" checked> 한국 시간 보정 (−30분)</label></div>
       <div class="consent">
+        <label class="chk agree all"><input type="checkbox" id="agreeAll"> <span>전체 동의하기 <small>(필수 + 선택)</small></span></label>
         <label class="chk agree"><input type="checkbox" id="agree"> <span><b>[필수]</b> 개인정보 수집·이용에 동의해요</span></label>
         <details class="cdet"><summary>자세히 보기</summary>
-          <ul><li>수집 항목: 이름(또는 닉네임), 성별, 생년월일, 양력/음력 · 선택: 태어난 시간</li>
-          <li>이용 목적: 사주 원국 계산·풀이, 궁합 결과 제공</li>
-          <li>보관 기간: 탈퇴(정보 삭제) 시까지 — 삭제하면 바로 지워져요</li>
+          <ul><li>수집 항목: 성별, 생년월일, 양력/음력 · 선택: 이름(또는 닉네임), 태어난 시간</li>
+          <li>이용 목적: 사주 풀이 결과 저장과 다시 보기, 서비스 개선을 위한 통계, (매칭 공개에 따로 동의한 경우) 매칭 추천</li>
+          <li>저장 위치: 서버(Supabase)에 저장되고, 보안 규칙으로 <b>본인만</b> 볼 수 있어요</li>
+          <li>보관 기간: '내 정보 모두 지우기'를 누를 때까지 — 누르면 서버에서도 바로 지워져요</li>
+          <li>만 14세 미만은 서버에 저장하지 않고 이 기기에만 저장해요</li>
           <li>동의하지 않을 수 있지만, 이 경우 사주 풀이와 궁합을 이용할 수 없어요.</li></ul>
           <button type="button" class="linkbtn" data-policy>개인정보처리방침 보기</button></details>
+        <label class="chk agree pool"><input type="checkbox" id="agreePool"> <span><b class="opt">[선택]</b> 나중에 매칭이 열리면, <b class="hl">나와 잘 맞는 사람</b>에게 추천받을래요 💌</span></label>
+        <p class="cdet" style="margin-top:-2px">매칭 후보로 등록돼요. 지금 다른 사람에게 보이는 정보는 없고, 매칭이 열릴 때 다시 한번 공개 여부를 물어봐요. 언제든 프로필에서 취소할 수 있어요.</p>
       </div>
       <button class="go" id="go">내 여덟 글자 보기</button><button class="btn line" id="cancelEdit" style="display:none">취소</button>
-      <p class="hint">로그인 전에는 이 기기에만 저장돼요. 로그인하면 내 계정에 안전하게 저장돼요.</p><button type="button" class="linkbtn" style="display:block;margin:6px auto 0" data-go="profile">이미 계정이 있어요 · 로그인</button>
+      <p class="hint">회원가입 없이 바로 볼 수 있어요. 입력한 정보는 내 기록으로 안전하게 저장되고, 본인만 볼 수 있어요.</p><button type="button" class="linkbtn" style="display:block;margin:6px auto 0" data-go="profile">이미 계정이 있어요 · 로그인</button>
     </div>
   </section>
 </div><div id="sajuView"></div></div>
@@ -9556,6 +9628,145 @@ function insightHTML(C){
   return `<div class="ins-list">${cs}</div>${t}`;
 }
 
+/* ================= 같은 일주 유명인 (공개된 생년월일 기준 · 이름만) ================= */
+const CELEBS=[
+['전지현','배우','1981-10-30'],['송혜교','배우','1981-11-22'],['김태희','배우','1980-03-29'],['손예진','배우','1982-01-11'],['현빈','배우','1982-09-25'],
+['공유','배우','1979-07-10'],['이민호','배우','1987-06-22'],['송중기','배우','1985-09-19'],['박보검','배우','1993-06-16'],['박서준','배우','1988-12-16'],
+['이병헌','배우','1970-07-12'],['정우성','배우','1973-03-20'],['이정재','배우','1972-12-15'],['마동석','배우','1971-03-01'],['김고은','배우','1991-07-02'],
+['한소희','배우','1994-11-18'],['김지원','배우','1992-10-19'],['수지','가수·배우','1994-10-10'],['아이유','가수·배우','1993-05-16'],['박은빈','배우','1992-09-04'],
+['전도연','배우','1973-02-11'],['윤여정','배우','1947-06-19'],['송강호','배우','1967-01-17'],['하정우','배우','1978-03-11'],['조인성','배우','1981-07-28'],
+['정해인','배우','1988-04-01'],['차은우','가수·배우','1997-03-30'],['변우석','배우','1991-10-31'],['김혜수','배우','1970-09-05'],['이영애','배우','1971-01-31'],
+['고현정','배우','1971-03-02'],['한효주','배우','1987-02-22'],['신민아','배우','1984-04-05'],['김우빈','배우','1989-07-16'],['박신혜','배우','1990-02-18'],
+['남주혁','배우','1994-02-22'],['이도현','배우','1995-04-11'],['김태리','배우','1990-04-24'],['정호연','배우','1994-06-23'],['이종석','배우','1989-09-14'],
+['RM','가수 · BTS','1994-09-12'],['진','가수 · BTS','1992-12-04'],['슈가','가수 · BTS','1993-03-09'],['제이홉','가수 · BTS','1994-02-18'],['지민','가수 · BTS','1995-10-13'],
+['뷔','가수 · BTS','1995-12-30'],['정국','가수 · BTS','1997-09-01'],['지수','가수 · 블랙핑크','1995-01-03'],['제니','가수 · 블랙핑크','1996-01-16'],['로제','가수 · 블랙핑크','1997-02-11'],
+['리사','가수 · 블랙핑크','1997-03-27'],['지드래곤','가수','1988-08-18'],['태양','가수','1988-05-18'],['태연','가수','1989-03-09'],['윤아','가수·배우','1990-05-30'],
+['카리나','가수 · 에스파','2000-04-11'],['윈터','가수 · 에스파','2001-01-01'],['장원영','가수 · 아이브','2004-08-31'],['안유진','가수 · 아이브','2003-09-01'],['박재범','가수','1987-04-25'],
+['임영웅','가수','1991-06-16'],['싸이','가수','1977-12-31'],['이효리','가수','1979-05-10'],['보아','가수','1986-11-05'],['비','가수·배우','1982-06-25'],
+['성시경','가수','1979-04-17'],
+['손흥민','축구','1992-07-08'],['김연아','피겨','1990-09-05'],['박지성','축구','1981-02-25'],['류현진','야구','1987-03-25'],['이강인','축구','2001-02-19'],
+['김민재','축구','1996-11-15'],['안세영','배드민턴','2002-02-05'],['이정후','야구','1998-08-20'],['박찬호','야구','1973-06-29'],['추신수','야구','1982-07-13'],
+['황희찬','축구','1996-01-26'],['신유빈','탁구','2004-07-05'],['우상혁','높이뛰기','1996-04-23'],['황선우','수영','2003-05-21'],['김연경','배구','1988-02-26'],
+['페이커','e스포츠','1996-05-07'],
+['유재석','방송인','1972-08-14'],['강호동','방송인','1970-06-11'],['신동엽','방송인','1971-02-17'],['백종원','요리연구가','1966-09-04'],['김종국','가수·방송인','1976-04-25'],
+['하하','방송인','1979-08-20'],['이수근','방송인','1975-02-10'],['전현무','방송인','1977-11-07'],['장도연','방송인','1985-03-10'],['조세호','방송인','1982-08-09'],
+['박명수','방송인','1970-08-27'],['노홍철','방송인','1979-03-31'],['봉준호','영화감독','1969-09-14'],['박찬욱','영화감독','1963-08-23'],['한강','소설가','1970-11-27']
+];
+let CELEB_IDX=null;
+function celebIndex(){
+  if(CELEB_IDX) return CELEB_IDX;
+  CELEB_IDX=CELEBS.map(([n,c,d])=>{const [y,m,dd]=d.split('-').map(Number);try{const p=Solar.fromYmdHms(y,m,dd,12,0,0).getLunar().getEightChar().getDay();return {n,c,g:GAN.indexOf(p[0]),z:ZHI.indexOf(p[1])};}catch(e){return null;}}).filter(Boolean);
+  return CELEB_IDX;
+}
+const celebsSameIlju=(g,z)=>celebIndex().filter(x=>x.g===g&&x.z===z);
+const celebsSameIlgan=(g,z)=>celebIndex().filter(x=>x.g===g&&x.z!==z);
+const CELEB_NOTE='공개된 양력 생년월일로 계산했어요(태어난 시간 미반영). 재미를 위한 참고용이며, 해당 인물과는 관계가 없어요.';
+function celebChips(list,max){return list.slice(0,max).map(x=>`<span class="cchip"><b>${x.n}</b><small>${x.c}</small></span>`).join('');}
+function celebBlock(g,z,who){
+  const same=celebsSameIlju(g,z), gan=celebsSameIlgan(g,z);
+  const pill=(top,bot,hiBot)=>`<span class="ilju-mini"><i class="on">${GK[g]}</i><i class="${hiBot?'on':''}">${hiBot?ZK[z]:'?'}</i></span>`;
+  return `<div class="celeb">
+    <div class="celeb-row"><div class="celeb-lv"><b>사주 쌍둥이</b><span class="lv">닮음 ★★★</span></div>${pill(1,1,true)}</div>
+    <p class="celeb-ex">태어난 날 <b>위아래 두 글자(${GK[g]}${ZK[z]})</b>가 모두 같아요 · 약 60명 중 1명<br>기본 성향에 속마음·연애 스타일까지 닮은 사이</p>
+    ${same.length?`<div class="cchips">${celebChips(same,12)}</div>`:`<p class="muted" style="font-size:13.5px">아직 목록에 같은 ${GK[g]}${ZK[z]}일주 유명인이 없어요.</p>`}
+    ${gan.length?`<div class="celeb-row" style="margin-top:16px"><div class="celeb-lv"><b>같은 ${GK[g]}${EL[GE[g]]}</b><span class="lv soft">닮음 ★</span></div>${pill(1,0,false)}</div>
+    <p class="celeb-ex">태어난 날 <b>윗글자 하나(${GK[g]})</b>만 같아요 · 약 10명 중 1명<br>기본 성향(${SHORT[GAN[g]]})이 닮은 사이</p><div class="cchips">${celebChips(gan,8)}</div>`:''}
+    <p class="celeb-n">${CELEB_NOTE}</p></div>`;
+}
+
+/* ================= 일간별 관상 (오행 관상 바탕 · 재미용 일러스트) ================= */
+const FACE={
+  '甲':{animal:'단정한 사슴상',shape:'길고 곧은 계란형 얼굴',eye:'맑고 또렷한 눈매',brow:'진하고 곧은 일자 눈썹',nose:'곧게 뻗은 콧대',mouth:'단정하게 다문 입',body:'키가 크고 길쭉한 직선형 체형',vibe:'모범생 같은 단정함, 셔츠가 잘 어울려요',
+         f:{shape:'long',eye:'clear',brow:'straight',mouth:'neutral',hairM:'neat',hairF:'straight',blush:false}},
+  '乙':{animal:'다정한 강아지상',shape:'갸름하고 부드러운 얼굴선',eye:'눈꼬리가 살짝 처진 순한 눈',brow:'가늘고 부드러운 아치 눈썹',nose:'작고 오뚝한 코',mouth:'잔잔하게 웃는 입꼬리',body:'호리호리하고 유연한 체형',vibe:'옷을 감각 있게 입는 다정한 분위기',
+         f:{shape:'egg',eye:'droopy',brow:'arch',mouth:'smile',hairM:'soft',hairF:'wave',blush:true}},
+  '丙':{animal:'햇살 리트리버상',shape:'이마가 넓고 시원한 얼굴',eye:'웃으면 반달이 되는 큰 눈',brow:'시원하게 올라간 눈썹',nose:'적당히 도톰한 코',mouth:'크게 웃는 시원한 입매',body:'어깨가 넓고 건강한 체형',vibe:'혈색이 좋고 어디서든 눈에 띄는 밝음',
+         f:{shape:'heart',eye:'crescent',brow:'up',mouth:'grin',hairM:'up',hairF:'ponytail',blush:true}},
+  '丁':{animal:'분위기 고양이상',shape:'갸름한 역삼각형 얼굴',eye:'그윽하고 깊은 눈빛',brow:'정돈된 얇은 눈썹',nose:'날렵한 콧대',mouth:'도톰한 입술',body:'마른 듯 단단한 체형',vibe:'조용한데 자꾸 눈이 가는 분위기',
+         f:{shape:'vline',eye:'cat',brow:'thin',mouth:'lips',hairM:'fringe',hairF:'bob',blush:false}},
+  '戊':{animal:'듬직한 곰상',shape:'각지고 넓은 얼굴, 단단한 턱',eye:'묵직하고 차분한 눈',brow:'굵고 진한 눈썹',nose:'크고 반듯한 코',mouth:'무게감 있게 다문 입',body:'어깨가 넓고 듬직한 체격',vibe:'말수는 적어도 믿음직한 분위기',
+         f:{shape:'square',eye:'calm',brow:'thick',mouth:'neutral',hairM:'short',hairF:'low',blush:false}},
+  '己':{animal:'포근한 곰돌이상',shape:'둥글고 복스러운 얼굴',eye:'잘 웃는 반달 눈',brow:'완만한 눈썹',nose:'동글동글한 코',mouth:'동그랗게 웃는 입',body:'편안하고 푸근한 체형',vibe:'처음 봐도 친근한 인상',
+         f:{shape:'round',eye:'crescent',brow:'soft',mouth:'smile',hairM:'soft',hairF:'bun',blush:true}},
+  '庚':{animal:'카리스마 늑대상',shape:'각진 턱선과 도드라진 광대',eye:'날카롭고 진한 눈매',brow:'짙은 직선 눈썹',nose:'높고 강한 콧대',mouth:'굳게 다문 입',body:'근육질의 탄탄한 체형',vibe:'첫인상은 차가운데 알고 보면 의리파',
+         f:{shape:'square',eye:'sharp',brow:'thick',mouth:'firm',hairM:'crop',hairF:'sleek',blush:false}},
+  '辛':{animal:'세련된 여우상',shape:'작고 갸름한 V라인 얼굴',eye:'선명한 쌍꺼풀의 또렷한 눈',brow:'잘 다듬은 눈썹',nose:'작고 오뚝한 코',mouth:'작고 선명한 입술',body:'균형 잡힌 슬림한 체형',vibe:'피부가 맑고 늘 깔끔하게 꾸민 세련미',
+         f:{shape:'vline',eye:'fox',brow:'arch',mouth:'lips',hairM:'neat',hairF:'straight',blush:false}},
+  '壬':{animal:'여유로운 대형견상',shape:'넓고 시원시원한 얼굴',eye:'크고 여유 있는 눈',brow:'자연스러운 눈썹',nose:'넓고 듬직한 코',mouth:'넓게 웃는 입',body:'체격이 좋고 큼직한 체형',vibe:'어디서든 편하게 녹아드는 여유',
+         f:{shape:'wide',eye:'big',brow:'soft',mouth:'grin',hairM:'wave',hairF:'wave',blush:false}},
+  '癸':{animal:'신비로운 사슴상',shape:'동그란 동안 얼굴',eye:'촉촉하고 맑은 큰 눈',brow:'옅고 부드러운 눈썹',nose:'작고 둥근 코',mouth:'작고 도톰한 입',body:'아담하고 가녀린 체형',vibe:'조용하고 투명한 분위기, 나이보다 어려 보여요',
+         f:{shape:'round',eye:'big',brow:'soft',mouth:'small',hairM:'fringe',hairF:'long',blush:true}}
+};
+const ELBG=['#E3EFE5','#F7E1DC','#F3E8D3','#EFEBE0','#DFE7F2'];
+function faceSVG(stem,sex,size){
+  const F=FACE[GAN[stem]].f, el=GE[stem], ink='#2B2420', skin='#F6DCC4', hair=['#3A2A20','#2A1C16','#4A3426','#1F1A18','#2C2622'][el];
+  const shapes={long:'<ellipse cx="60" cy="74" rx="29" ry="40"/>',egg:'<path d="M31 64 Q31 34 60 34 Q89 34 89 64 Q88 96 60 110 Q32 96 31 64Z"/>',
+    heart:'<path d="M27 62 Q27 32 60 32 Q93 32 93 62 Q90 92 60 108 Q30 92 27 62Z"/>',vline:'<path d="M31 62 Q31 33 60 33 Q89 33 89 62 Q86 92 60 110 Q34 92 31 62Z"/>',
+    square:'<path d="M28 56 Q28 33 60 33 Q92 33 92 56 L91 86 Q88 106 60 107 Q32 106 29 86Z"/>',round:'<ellipse cx="60" cy="72" rx="33" ry="35"/>',
+    wide:'<path d="M25 64 Q25 33 60 33 Q95 33 95 64 Q93 98 60 106 Q27 98 25 64Z"/>'};
+  const eyeY=72, L=47, R=73;
+  const eyes={clear:`<ellipse cx="${L}" cy="${eyeY}" rx="4" ry="4.5" fill="${ink}"/><ellipse cx="${R}" cy="${eyeY}" rx="4" ry="4.5" fill="${ink}"/><circle cx="${L+1.5}" cy="${eyeY-1.5}" r="1.3" fill="#fff"/><circle cx="${R+1.5}" cy="${eyeY-1.5}" r="1.3" fill="#fff"/>`,
+    big:`<ellipse cx="${L}" cy="${eyeY}" rx="5.5" ry="6" fill="${ink}"/><ellipse cx="${R}" cy="${eyeY}" rx="5.5" ry="6" fill="${ink}"/><circle cx="${L+2}" cy="${eyeY-2}" r="2" fill="#fff"/><circle cx="${R+2}" cy="${eyeY-2}" r="2" fill="#fff"/><circle cx="${L-1.5}" cy="${eyeY+2}" r="0.9" fill="#fff"/><circle cx="${R-1.5}" cy="${eyeY+2}" r="0.9" fill="#fff"/>`,
+    droopy:`<path d="M${L-6} ${eyeY-1} Q${L} ${eyeY-5} ${L+6} ${eyeY+1}" stroke="${ink}" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="${L}" cy="${eyeY+1}" r="3.2" fill="${ink}"/><path d="M${R-6} ${eyeY+1} Q${R} ${eyeY-5} ${R+6} ${eyeY-1}" stroke="${ink}" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="${R}" cy="${eyeY+1}" r="3.2" fill="${ink}"/>`,
+    crescent:`<path d="M${L-6} ${eyeY+1} Q${L} ${eyeY-6} ${L+6} ${eyeY+1}" stroke="${ink}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M${R-6} ${eyeY+1} Q${R} ${eyeY-6} ${R+6} ${eyeY+1}" stroke="${ink}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`,
+    cat:`<path d="M${L-7} ${eyeY+1} Q${L-1} ${eyeY-5} ${L+7} ${eyeY-3} Q${L+1} ${eyeY+3} ${L-7} ${eyeY+1}Z" fill="${ink}"/><path d="M${R+7} ${eyeY+1} Q${R+1} ${eyeY-5} ${R-7} ${eyeY-3} Q${R-1} ${eyeY+3} ${R+7} ${eyeY+1}Z" fill="${ink}"/>`,
+    fox:`<path d="M${L-7} ${eyeY+2} Q${L-2} ${eyeY-5} ${L+7} ${eyeY-4} Q${L+2} ${eyeY+3} ${L-7} ${eyeY+2}Z" fill="${ink}"/><path d="M${L-6} ${eyeY-4} Q${L} ${eyeY-8} ${L+7} ${eyeY-6}" stroke="${ink}" stroke-width="1" fill="none"/><path d="M${R+7} ${eyeY+2} Q${R+2} ${eyeY-5} ${R-7} ${eyeY-4} Q${R-2} ${eyeY+3} ${R+7} ${eyeY+2}Z" fill="${ink}"/><path d="M${R+6} ${eyeY-4} Q${R} ${eyeY-8} ${R-7} ${eyeY-6}" stroke="${ink}" stroke-width="1" fill="none"/>`,
+    sharp:`<path d="M${L-7} ${eyeY} L${L+7} ${eyeY-3} L${L+5} ${eyeY+1.5} Z" fill="${ink}"/><path d="M${R+7} ${eyeY} L${R-7} ${eyeY-3} L${R-5} ${eyeY+1.5} Z" fill="${ink}"/>`,
+    calm:`<ellipse cx="${L}" cy="${eyeY}" rx="4.5" ry="3" fill="${ink}"/><ellipse cx="${R}" cy="${eyeY}" rx="4.5" ry="3" fill="${ink}"/><line x1="${L-6}" y1="${eyeY-3}" x2="${L+6}" y2="${eyeY-3}" stroke="${ink}" stroke-width="1.5"/><line x1="${R-6}" y1="${eyeY-3}" x2="${R+6}" y2="${eyeY-3}" stroke="${ink}" stroke-width="1.5"/>`};
+  const bY=61;
+  const brows={straight:`<rect x="${L-8}" y="${bY-1.5}" width="16" height="3.2" rx="1.5" fill="${hair}"/><rect x="${R-8}" y="${bY-1.5}" width="16" height="3.2" rx="1.5" fill="${hair}"/>`,
+    thick:`<rect x="${L-9}" y="${bY-2.5}" width="18" height="5" rx="2" fill="${hair}"/><rect x="${R-9}" y="${bY-2.5}" width="18" height="5" rx="2" fill="${hair}"/>`,
+    arch:`<path d="M${L-8} ${bY+2} Q${L} ${bY-4} ${L+8} ${bY}" stroke="${hair}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M${R-8} ${bY} Q${R} ${bY-4} ${R+8} ${bY+2}" stroke="${hair}" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+    up:`<path d="M${L-8} ${bY+2} L${L+8} ${bY-2}" stroke="${hair}" stroke-width="3" stroke-linecap="round"/><path d="M${R-8} ${bY-2} L${R+8} ${bY+2}" stroke="${hair}" stroke-width="3" stroke-linecap="round"/>`,
+    thin:`<path d="M${L-8} ${bY} Q${L} ${bY-2} ${L+8} ${bY}" stroke="${hair}" stroke-width="1.4" fill="none"/><path d="M${R-8} ${bY} Q${R} ${bY-2} ${R+8} ${bY}" stroke="${hair}" stroke-width="1.4" fill="none"/>`,
+    soft:`<path d="M${L-7} ${bY+1} Q${L} ${bY-2} ${L+7} ${bY+1}" stroke="${hair}" stroke-width="2" stroke-opacity=".6" fill="none" stroke-linecap="round"/><path d="M${R-7} ${bY+1} Q${R} ${bY-2} ${R+7} ${bY+1}" stroke="${hair}" stroke-width="2" stroke-opacity=".6" fill="none" stroke-linecap="round"/>`};
+  const nose=`<path d="M60 76 Q58 83 61 85" stroke="#C99A7A" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+  const mY=94;
+  const mouths={neutral:`<path d="M53 ${mY} L67 ${mY}" stroke="#B5524A" stroke-width="2.2" stroke-linecap="round"/>`,
+    smile:`<path d="M52 ${mY-1} Q60 ${mY+5} 68 ${mY-1}" stroke="#B5524A" stroke-width="2.2" fill="none" stroke-linecap="round"/>`,
+    grin:`<path d="M49 ${mY-3} Q60 ${mY+9} 71 ${mY-3} Z" fill="#B5524A"/><path d="M52 ${mY-2} Q60 ${mY+1} 68 ${mY-2}" fill="#fff"/>`,
+    lips:`<path d="M52 ${mY} Q56 ${mY-3} 60 ${mY-1} Q64 ${mY-3} 68 ${mY} Q60 ${mY+5} 52 ${mY}Z" fill="#C2564E"/>`,
+    firm:`<path d="M52 ${mY+1} Q60 ${mY-1} 68 ${mY+1}" stroke="#B5524A" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+    small:`<ellipse cx="60" cy="${mY}" rx="4" ry="2.6" fill="#C2564E"/>`};
+  const hm=sex==='M'?F.hairM:F.hairF;
+  const back={long:'<path d="M24 64 Q22 28 60 26 Q98 28 96 64 L98 124 Q60 132 22 124Z"/>',wave:sex==='F'?'<path d="M24 64 Q22 26 60 25 Q98 26 96 64 Q104 92 94 116 Q60 124 26 116 Q16 92 24 64Z"/>':'',
+    straight:sex==='F'?'<path d="M26 64 Q24 28 60 26 Q96 28 94 64 L95 122 L25 122Z"/>':'',bob:'<path d="M24 66 Q22 28 60 26 Q98 28 96 66 L96 96 Q60 102 24 96Z"/>',
+    ponytail:'<path d="M88 40 Q112 52 104 90 Q98 70 88 58Z"/>',bun:'<circle cx="60" cy="22" r="12"/>',low:'<path d="M28 64 Q26 30 60 28 Q94 30 92 64 L92 84 Q60 90 28 84Z"/>',sleek:'<path d="M27 64 Q25 28 60 27 Q95 28 93 64 L94 110 L26 110Z"/>'};
+  const front={neat:'<path d="M29 56 Q28 26 60 25 Q92 26 91 56 Q86 44 74 42 Q60 46 44 42 Q33 46 29 56Z"/>',
+    soft:'<path d="M29 60 Q27 26 60 25 Q93 26 91 60 Q84 46 70 47 Q66 40 58 46 Q46 41 40 48 Q32 50 29 60Z"/>',
+    up:'<path d="M30 54 Q28 22 58 18 Q72 14 80 22 Q94 30 90 54 Q84 40 70 38 Q60 34 50 38 Q36 42 30 54Z"/>',
+    fringe:'<path d="M28 62 Q26 26 60 25 Q94 26 92 62 Q88 52 82 52 L80 58 Q70 52 62 55 Q54 50 46 56 Q40 52 36 58 Q32 54 28 62Z"/>',
+    short:'<path d="M30 54 Q29 28 60 27 Q91 28 90 54 Q80 42 60 42 Q40 42 30 54Z"/>',
+    crop:'<path d="M31 52 Q30 30 60 29 Q90 30 89 52 Q76 44 60 44 Q44 44 31 52Z"/>',
+    wave:'<path d="M27 62 Q24 26 60 24 Q96 26 93 62 Q88 48 78 48 Q72 42 64 47 Q56 41 48 47 Q38 44 34 52 Q30 54 27 62Z"/>',
+    straight:'<path d="M28 60 Q26 26 60 25 Q94 26 92 60 Q90 50 84 46 L60 40 L36 46 Q30 50 28 60Z"/>',
+    long:'<path d="M28 62 Q26 26 60 25 Q94 26 92 62 Q86 50 70 50 L60 44 Q48 50 40 52 Q32 54 28 62Z"/>',
+    bob:'<path d="M27 64 Q25 26 60 25 Q95 26 93 64 Q90 52 80 52 Q60 50 40 52 Q30 52 27 64Z"/>',
+    ponytail:'<path d="M29 58 Q27 26 60 25 Q93 26 91 58 Q84 42 60 40 Q36 42 29 58Z"/>',
+    bun:'<path d="M29 58 Q27 28 60 27 Q93 28 91 58 Q84 42 60 40 Q36 42 29 58Z"/>',
+    low:'<path d="M29 58 Q27 28 60 27 Q93 28 91 58 Q80 44 62 44 L58 40 Q40 44 29 58Z"/>',
+    sleek:'<path d="M28 60 Q26 27 60 26 Q94 27 92 60 Q86 44 62 42 L60 38 L58 42 Q34 44 28 60Z"/>'};
+  const shoulders=sex==='M'?'<path d="M14 140 Q18 118 42 112 L60 118 L78 112 Q102 118 106 140Z" fill="'+['#5B7F63','#B8564B','#B58A4A','#7D8590','#3E5C88'][el]+'"/>':'<path d="M20 140 Q24 120 44 114 Q60 124 76 114 Q96 120 100 140Z" fill="'+['#7FA587','#D07A6E','#D2A866','#A9AFB8','#6E8DBA'][el]+'"/>';
+  return `<svg viewBox="0 0 120 140" width="${size}" height="${Math.round(size*140/120)}" aria-hidden="true">
+    <rect width="120" height="140" rx="14" fill="${ELBG[el]}"/>
+    <g fill="${hair}">${back[hm]||''}</g>
+    ${shoulders}<rect x="53" y="100" width="14" height="16" fill="${skin}"/>
+    <g fill="${skin}">${shapes[F.shape]}</g>
+    ${F.blush?`<ellipse cx="${L-4}" cy="84" rx="6" ry="3.5" fill="#F0A89A" opacity=".55"/><ellipse cx="${R+4}" cy="84" rx="6" ry="3.5" fill="#F0A89A" opacity=".55"/>`:''}
+    <g fill="${hair}">${front[hm]||front.neat}</g>
+    ${brows[F.brow]}${eyes[F.eye]}${nose}${mouths[F.mouth]}
+  </svg>`;
+}
+function faceCard(stem,sex,label){
+  const c=GAN[stem], q=FACE[c], d=DAY[c], pf=PROF[c];
+  return `<div class="face">
+    <div class="face-pic">${faceSVG(stem,sex,132)}<span class="face-tag">${q.animal}</span></div>
+    <div class="face-info"><div class="label">${label}</div><h3>${typeName(stem,sex)} — ${SHORT[c]}</h3>
+      <div class="chips" style="margin-top:4px">${d.kw.map(k=>`<span class="chip"># ${k}</span>`).join('')}</div>
+      <ul class="face-list"><li><b>성격</b>${d.txt}</li><li><b>연애할 때</b>${pf.love}</li><li><b>이런 일</b>${pf.job}</li><li><b>자주 있는 곳</b>${pf.place}</li></ul></div></div>`;
+}
+const FACE_NOTE='얼굴은 오행 관상을 바탕으로 그린 재미용 일러스트예요. 실제 인물과는 관계없어요.';
+
 /* ================= 탭 ① 사주 기초 ================= */
 function renderBasic(C){
   const how=`<div class="steps3c">
@@ -9585,7 +9796,9 @@ function renderBasic(C){
 function openType(i){
   const c=GAN[i], hp=HAP[i], hk=[i,hp].sort((a,b)=>a-b).map(x=>GAN[x]).join('');
   openSheet(`<div class="type"><div class="big-pic">${svg(c,110)}</div><div><div class="lab">${i%2?'음':'양'}의 ${EL[GE[i]]} · ${c}</div><h3 class="t${GE[i]}">${GK[i]}${EL[GE[i]]} — ${SHORT[c]}</h3><div class="chips">${DAY[c].kw.map(k=>`<span class="chip"># ${k}</span>`).join('')}</div></div></div>
-    <p style="margin-top:14px">${DAY[c].txt}</p>${detail(i)}
+    <p style="margin-top:14px">${DAY[c].txt}</p>
+    <div class="face-pair"><div>${faceSVG(i,'M',96)}<span>${GK[i]}${EL[GE[i]]}남</span></div><div>${faceSVG(i,'F',96)}<span>${GK[i]}${EL[GE[i]]}녀</span></div><p><b>${FACE[c].animal}</b> · ${FACE[c].shape}, ${FACE[c].eye}</p></div>${detail(i)}
+    ${(()=>{const l=celebIndex().filter(x=>x.g===i);return l.length?`<div class="celeb"><div class="celeb-t">✦ ${GK[i]}${EL[GE[i]]} 일간 유명인</div><div class="cchips">${celebChips(l,14)}</div><p class="celeb-n">${CELEB_NOTE}</p></div>`:'';})()}
     <div class="quote"><b>${HAPTXT[hk][0]}</b> — ${GK[hp]}${EL[GE[hp]]}과 합을 이뤄요. ${HAPTXT[hk][1]}</div>`);
 }
 
@@ -9615,6 +9828,8 @@ function renderSaju(C){
       <p class="one">${D.img} 같은 사람</p>
       <div class="chips">${D.kw.map(k=>`<span class="chip"># ${k}</span>`).join('')}</div></div></div>
     <p style="margin-top:14px">${D.txt}</p><p>나(${EL[A.meE]})의 힘은 <b>${A.level}</b>이고, 나에게 가장 필요한 기운은 <b class="t${A.yong}">${EL[A.yong]}</b>이에요. ${A.why}</p>
+    ${celebBlock(me,P[2].z,'나와')}
+    <button class="teaser" data-go="match"><span class="tz-pic">${faceSVG(C.hap,F?'M':'F',56)}</span><span><b>나랑 잘 맞는 ${typeName(C.hap,F?'M':'F')}은 어떤 사람일까?</b><small>얼굴 · 성격 · 궁합 보러 가기 → 매칭 탭</small></span></button>
     <button class="btn line" data-go="reco">나에게 맞는 휴양지·아이템 보기 →</button>`;
 
   /* 인연 타이밍 */
@@ -9646,27 +9861,42 @@ function renderSaju(C){
     <div class="grid2"><div class="mini"><b>만나는 계기</b>${meetWay}</div><div class="mini"><b>인연이 있는 장소</b>${PROF[GAN[hap]].place}</div>
       <div class="mini"><b>인연의 계절</b>${SEASON[GE[hap]]} (${EL[GE[hap]]} 기운이 강한 때)</div><div class="mini"><b>인연의 방향</b>${ELINFO[GE[hap]].dir}</div></div>`;
 
-  const GUNGK=['년주','월주','일주','시주'];
+  const BIRTH=[`${p.y}년${p.lunar?' (음력)':''}`,`${p.m}월`,`${p.d}일`,p.noTime?'시간 모름':`${p.h}시 ${p.mi}분`];
+  const ICO=['🗓','🌙','☀️','⏰'], KIND=['태어난 해','태어난 달','태어난 날','태어난 시간'], ROLE=['어린 시절 · 조상과 집안 분위기','사회생활 · 부모와 일','나 자신 · 배우자','자녀 · 말년'], AGE=['0~20세','20~40세','40~60세','60세~'];
+  const NOTE=['','사주에서 달은 절기(입춘·경칩 등)를 기준으로 바뀌어요.','이 칸의 윗글자가 바로 나예요!',''];
   const pz=P.map((q,i)=>{
-    if(!q) return `<div class="pz"><div class="pz-head"><span class="nm">시주</span><span class="gung">${GUNG[3].g}</span></div><p class="muted">태어난 시간을 몰라서 시주는 비워뒀어요.</p></div>`;
+    const head=`<div class="pzh"><span class="pzi">${ICO[i]}</span><div><div class="pzk">${KIND[i]} <span>${BIRTH[i]}</span></div><div class="pzr">${ROLE[i]} <em>${AGE[i]}</em></div></div>
+      ${q?`<div class="pzg"><b class="t${GE[q.g]}">${GK[q.g]}</b><b class="t${ZE[q.z]}">${ZK[q.z]}</b></div>`:''}</div>`;
+    if(!q) return `<div class="pz">${head}<p class="muted">태어난 시간을 몰라서 이 칸은 비워뒀어요. 시간을 넣으면 자녀운·말년운까지 볼 수 있어요.</p></div>`;
     const L=[];
-    if(i===2) L.push(`<div class="ln">${pill('일간')}<p><b>${GK[q.g]}${EL[GE[q.g]]}</b> — 사주의 주인공, 바로 나예요. ${D.img}.</p></div>`);
-    else { const t=tenGod(me,q.g); L.push(`<div class="ln">${pill(t)}<p><span class="core">천간 ${GK[q.g]} · ${TG[t].core}</span>${TG[t].p[i]}</p></div>`); }
+    if(i===2) L.push(`<div class="ln">${pill('나')}<p><span class="core">윗글자 ${GK[q.g]} · ${EL[GE[q.g]]}</span>사주의 주인공, 바로 나예요. ${D.img} 같은 사람.</p></div>`);
+    else { const t=tenGod(me,q.g); L.push(`<div class="ln">${pill(t)}<p><span class="core">윗글자 ${GK[q.g]} · ${EL[GE[q.g]]} — ${TG[t].core}</span>${TG[t].p[i]}</p></div>`); }
     const tz=tenGod(me,ZBON[q.z]); let extra='';
     if(i===2){ if(F&&['정관','편관'].includes(tz)) extra=' 여성에게 관성은 남편의 별이라, 배우자 자리에 남편의 별이 앉아 있는 셈이에요. 배우자 덕이 있다고 봐요.';
       if(!F&&['정재','편재'].includes(tz)) extra=' 남성에게 재성은 아내의 별이라, 배우자 자리에 아내의 별이 앉아 있는 셈이에요. 배우자 덕이 있다고 봐요.'; }
-    L.push(`<div class="ln">${pill(tz)}<p><span class="core">지지 ${ZK[q.z]} · ${TG[tz].core}</span>${TG[tz].p[i]}${extra}</p></div>`);
-    return `<div class="pz"><div class="pz-head"><span class="nm">${GUNGK[i]} · ${GAN[q.g]}${ZHI[q.z]} <span style="font-size:14px;color:var(--muted)">(${GK[q.g]}${ZK[q.z]})</span></span><span class="gung">${GUNG[i].g}</span></div>${L.join('')}</div>`;
+    L.push(`<div class="ln">${pill(tz)}<p><span class="core">아랫글자 ${ZK[q.z]} · ${EL[ZE[q.z]]} — ${TG[tz].core}</span>${TG[tz].p[i]}${extra}</p></div>`);
+    return `<div class="pz${i===2?' me':''}">${head}${NOTE[i]?`<p class="pzn">${NOTE[i]}</p>`:''}${L.join('')}</div>`;
   }).join('');
-  const deepHTML=`<details class="deep"><summary>한 자리씩 자세히 보기 ▾</summary>${pz}</details>`;
+  const deepHTML=`<p class="pz-intro">내 생일의 <b>해 · 달 · 날 · 시간</b>이 각각 두 글자씩 바뀌어서 여덟 글자가 돼요.<br>글자 옆 '정관', '편인' 같은 말은 그 글자가 <b>나에게 어떤 존재인지</b>를 뜻해요.</p>${pz}`;
 
   $('#sajuView').innerHTML=sec('내 사주 01',`${who}의 여덟 글자`,'네 가지 기둥에 담긴 나의 운명',chartHTML)+
     sec('내 사주 02',`${p.name?p.name+'님은':'나는'} 이런 사람`,'',typeHTML)+
     sec('내 사주 03','여덟 글자에 숨은 성격','글자들끼리의 관계로 본 나만의 패턴',insightHTML(C))+
     sec('내 사주 04','운명의 상대, 언제 어디서?','',timingHTML)+
-    sec('내 사주 05','여덟 글자, 한 자리씩','각 글자가 나에게 어떤 의미인지',deepHTML);
+    sec('내 사주 05','내 생일, 한 칸씩 풀어보기','해 · 달 · 날 · 시간이 각각 나의 어떤 부분인지',deepHTML)+
+    sec('다음으로','이것도 같이 볼래요?','아래 탭에서 더 볼 수 있어요',nextHTML(C));
 }
 
+function nextHTML(C){
+  const opp=C.F?'M':'F';
+  const n=new Date(), td=Solar.fromDate(n).getLunar().getDayInGanZhi(), rel=tenGod(C.me,GAN.indexOf(td[0]));
+  const items=[
+    ['match','♥','매칭',`나랑 잘 맞는 ${typeName(C.hap,opp)} 보기`,'미래 배우자 얼굴 · 궁합 계산기'],
+    ['reco','✦','추천',`오늘은 나에게 '${rel}'의 날`,'오늘의 기운 · 휴양지 · 아이템'],
+    ['basic','八','기초','사주 10가지 유형 도감','다른 유형은 어떤 사람일까?'],
+    ['profile','◎','프로필','로그인하고 내 정보 저장','폰을 바꿔도 그대로']];
+  return `<div class="next">${items.map(([t,ic,tab,title,sub])=>`<button class="nx" data-go="${t}"><span class="nx-ic">${ic}</span><span class="nx-tx"><small>${tab} 탭</small><b>${title}</b><em>${sub}</em></span><span class="nx-ar">→</span></button>`).join('')}</div>`;
+}
 /* ================= 탭 ③ 매칭 ================= */
 let matchMode='love';
 const PeopleStore={
@@ -9684,6 +9914,8 @@ function renderMatch(C){
     intro=sec('연애 궁합','나와 잘 맞는 연애 유형',`${typeName(C.me,C.p.sex)}에게 끌리는 사람`,
       `<div class="want">${wantLove.map(i=>`<span class="e${GE[i]}">${typeName(i,oppSex)}</span>`).join('')}<span class="e${GE[C.yStem]}">${typeName(C.yStem,oppSex)}</span></div>
        <p class="cycle">${C.H[0]}${C.hap===C.spouseStem?' + '+C.spouseName:''} · 나에게 필요한 ${EL[C.A.yong]} 기운까지 함께 봐요</p>`);
+    intro+=sec('미래 배우자',`나와 잘 맞는 ${typeName(C.hap,oppSex)}, 이런 사람이에요`,'얼굴 · 성격 · 연애 스타일',
+      faceCard(C.hap,oppSex,`끌림 · ${C.H[0]}`)+(C.hap!==C.spouseStem?faceCard(C.spouseStem,oppSex,`결혼 · ${C.spouseName}`):'')+`<p class="celeb-n" style="text-align:center">${FACE_NOTE}</p>`);
     list=D.filter(x=>x.sex===oppSex).map(x=>({x,...compat(C,x.C,'love')}));
   }else{
     intro=sec('사람 궁합','나를 채워주는 사람','친구 · 동료 · 멘토로 두면 좋은 유형',
@@ -9712,7 +9944,7 @@ function renderMatch(C){
         <div><div class="ptop"><b>${s.name||'이름 없음'}</b></div><div class="pmeta">${s.y}.${s.m}.${s.d}${s.noTime?'':` ${String(s.h).padStart(2,'0')}:${String(s.mi).padStart(2,'0')}`}</div><div class="ptype"><span class="tbadge t${GE[O.me]}">${typeName(O.me,s.sex)}</span>${SHORT[GAN[O.me]]}</div></div>
         <div class="score"><b>${matchMode==='love'?l.score:pp.score}</b><small>${matchMode==='love'?'연애':'사람'}</small></div></button><button class="sdel" data-del="${k}" aria-label="삭제">×</button></div>`;}).join('')}</div>`):'';
 
-  const cards=list.map(r=>{const x=r.x;return `<button class="pcard" data-k="${D.indexOf(x)}"><div class="avatar e${GE[x.C.me]}">${svg(GAN[x.C.me],48)}</div>
+  const cards=list.map(r=>{const x=r.x;return `<button class="pcard" data-k="${D.indexOf(x)}"><div class="avatar e${GE[x.C.me]}">${faceSVG(x.C.me,x.sex,64)}</div>
     <div><div class="ptop"><b>${x.nick}</b><span class="demo">예시</span></div><div class="pmeta">${x.age}세 · ${x.region} · ${x.job}</div>
     <div class="ptype"><span class="tbadge t${GE[x.C.me]}">${typeName(x.C.me,x.sex)}</span>${SHORT[GAN[x.C.me]]}</div>
     <div class="preason">${r.why.slice(0,2).join(' · ')||'무난하게 잘 지낼 수 있는 사이'}</div></div>
@@ -9736,7 +9968,7 @@ function renderMatch(C){
     const s={name:$('#cnm').value.trim(),sex:document.querySelector('input[name=csex]:checked').value,y,m:+$('#cm').value,d:+$('#cd').value,
       h:+$('#chh').value,mi:+$('#cmm').value,noTime:$('#cnt').checked,lunar:document.querySelector('input[name=ccal]:checked').value==='lunar',leap:false,adj:true};
     let O; try{ O=computeAll(s); }catch(e){toast('날짜를 확인해주세요');return;}
-    $('#calcRes').innerHTML=`<div class="cp-box">${deepHTML(C,O,s.name,s.sex,matchMode)}<button class="btn line" id="saveOne">이 사람 저장하기</button>
+    $('#calcRes').innerHTML=`<div class="cp-box">${deepHTML(C,O,s.name,s.sex,matchMode)}${faceCard(O.me,s.sex,'상대는 이런 사람')}${(()=>{const l=celebsSameIlju(O.me,O.P[2].z);return l.length?`<p class="celeb-line">✦ ${s.name||'상대'}와 같은 ${GK[O.me]}${ZK[O.P[2].z]}일주 유명인: <b>${l.slice(0,4).map(x=>x.n).join(', ')}</b></p>`:'';})()}<button class="btn line" id="saveOne">이 사람 저장하기</button>
       <button class="btn red" id="findLike">이런 ${typeName(O.me,s.sex)}, 실제로 있을까? →</button>${detailBlock(O.me,s.sex)}</div>`;
     $('#findLike').onclick=()=>{const t=document.getElementById('gate')||document.querySelector('#t-match .plist:last-of-type');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});};
     $('#saveOne').onclick=async()=>{const s2=await pushPerson(s);const a=PeopleStore.load();a.unshift(s2);PeopleStore.save(a.slice(0,50));toast(USER?'내 계정에 저장했어요':'내 사람들에 저장했어요');renderMatch(C);};
@@ -9745,7 +9977,7 @@ function renderMatch(C){
 }
 function detailBlock(i,sex){return `<details class="deep" style="margin-top:12px"><summary>${typeName(i,sex)}은 어떤 사람? ▾</summary><p>${DAY[GAN[i]].txt}</p>${detail(i)}</details>`;}
 function openPerson(C,x){
-  openSheet(`<div class="prof-top" style="margin-bottom:14px"><div class="avatar e${GE[x.C.me]}">${svg(GAN[x.C.me],64)}</div><div><div class="ptop"><h3>${x.nick}</h3><span class="demo">예시</span></div>
+  openSheet(`<div class="prof-top" style="margin-bottom:14px"><div class="avatar e${GE[x.C.me]}">${faceSVG(x.C.me,x.sex,84)}</div><div><div class="ptop"><h3>${x.nick}</h3><span class="demo">예시</span></div>
     <div class="pmeta">${x.age}세 · ${x.region} · ${x.job}</div><div class="ptype"><span class="tbadge t${GE[x.C.me]}">${typeName(x.C.me,x.sex)}</span>${SHORT[GAN[x.C.me]]}</div></div></div>
     ${deepHTML(C,x.C,x.nick,x.sex,matchMode)}${detailBlock(x.C.me,x.sex)}
     <button class="btn red" id="likeBtn">관심 보내기</button><p class="hint">예시 프로필이라 실제로 전송되지 않아요.</p>`);
@@ -9754,6 +9986,7 @@ function openPerson(C,x){
 
 
 /* ================= 매칭 공개 (선택 동의) ================= */
+function finishOpen(C){ const p=C.p; p.matchOpen=true; p.consent={...(p.consent||{}),match:new Date().toISOString(),adult:true}; Store.save(p); renderMatch(C); renderProfile(C); try{localStorage.removeItem('yeodeol_pending_open');}catch(e){} closeSheet(); toast('내 카드를 공개했어요 🎉'); }
 function myCard(C){
   const p=C.p, s=C.R.solar, a=age(s.getYear(),s.getMonth(),s.getDay());
   return `<div class="pcard mycard"><div class="avatar e${C.A.meE}">${svg(GAN[C.me],48)}</div>
@@ -9781,16 +10014,20 @@ function gateHTML(C,list){
 function bindGate(C){
   const m=$('#agreeMatch'), g=$('#agreeAge'), b=$('#openMatch'); if(!b) return;
   const upd=()=>{b.disabled=!(m.checked&&g.checked);}; m.onchange=upd; g.onchange=upd;
-  b.onclick=()=>{const p=C.p; p.matchOpen=true; p.consent={...(p.consent||{}),match:new Date().toISOString(),adult:true}; Store.save(p); renderMatch(C); renderProfile(C); toast('내 카드를 공개했어요'); };
+  b.onclick=()=>{
+    if(sb&&(!USER||USER.is_anonymous)){ try{localStorage.setItem('yeodeol_pending_open',new Date().toISOString());}catch(e){}
+      openSheet(`<div class="sec-head" style="margin-bottom:10px"><div class="no">마지막 단계</div><h2>매칭은 계정이 필요해요</h2><p>실제 사람끼리 연결되니까, 내 카드를 안전하게 지키기 위해 가입이 필요해요</p></div>${authForm()}`); bindAuth(); return; }
+    finishOpen(C); };
 }
 const POLICY=`<div class="policy"><h3>개인정보처리방침 (초안)</h3>
 <p class="muted">서비스 정식 오픈 전 전문가 검토가 필요한 초안이에요.</p>
-<h4>1. 수집하는 정보</h4><p>필수: 이름(또는 닉네임), 성별, 생년월일, 양력/음력 · 선택: 태어난 시간, 지역, 직업, 자기소개</p>
-<h4>2. 이용 목적</h4><p>사주 원국 계산과 풀이, 궁합 결과 제공, (매칭 공개에 동의한 경우) 다른 회원과의 매칭</p>
-<h4>3. 다른 회원에게 공개되는 정보</h4><p>매칭 공개에 동의한 경우에만 닉네임, 나이, 사주 유형, 지역, 자기소개가 공개돼요. 생년월일과 태어난 시간은 공개되지 않아요.</p>
-<h4>4. 보관 기간</h4><p>정보 삭제(탈퇴) 요청 시까지 보관하고, 요청 즉시 삭제해요.</p>
-<h4>5. 동의 거부와 철회</h4><p>동의를 거부할 수 있고, 필수 항목 거부 시 서비스 이용이 어려워요. 매칭 공개는 언제든 프로필에서 끌 수 있어요.</p>
-<h4>6. 저장 위치</h4><p>로그인하지 않으면 이 기기(브라우저)에만 저장돼요. 로그인하면 Supabase(데이터 저장 서비스) 서버에 저장되고, 본인만 볼 수 있도록 보안 규칙이 적용돼요. 다른 회원에게는 매칭 공개에 동의한 정보만 보여요.</p></div>`;
+<h4>1. 수집하는 정보</h4><p>필수: 성별, 생년월일, 양력/음력 · 선택: 이름(또는 닉네임), 태어난 시간, 지역, 직업, 자기소개 · 회원가입 시: 이메일</p>
+<h4>2. 이용 목적</h4><p>필수: 사주 풀이 결과 저장과 다시 보기, 궁합 결과 제공, 서비스 개선을 위한 통계<br>선택(따로 동의한 경우만): 매칭 후보 등록과 매칭 추천, 다른 회원과의 매칭. 동의하지 않은 분의 정보는 매칭에 쓰이지 않고 앱에 노출되지 않아요.</p>
+<h4>3. 저장 위치와 보호</h4><p>정보는 Supabase(데이터 저장 서비스) 서버에 저장돼요. 회원가입을 하지 않아도 기기마다 비회원 기록이 만들어지고, 보안 규칙으로 본인만 볼 수 있어요.</p>
+<h4>4. 다른 회원에게 공개되는 정보</h4><p>매칭 공개에 따로 동의하고 회원가입한 경우에만 닉네임, 나이, 사주 유형, 지역, 자기소개가 공개돼요. 생년월일과 태어난 시간은 공개되지 않아요.</p>
+<h4>5. 보관 기간과 삭제</h4><p>'내 정보 모두 지우기'를 누를 때까지 보관하고, 누르면 서버에서도 바로 삭제해요.</p>
+<h4>6. 만 14세 미만</h4><p>만 14세 미만 이용자의 정보는 서버에 저장하지 않고 이용자의 기기에만 저장해요.</p>
+<h4>7. 동의 거부와 철회</h4><p>동의를 거부할 수 있고, 필수 항목 거부 시 서비스 이용이 어려워요. 매칭 공개는 언제든 프로필에서 끌 수 있어요.</p></div>`;
 document.addEventListener('click',e=>{if(e.target.closest('[data-policy]')){e.preventDefault();openSheet(POLICY);}});
 
 /* ================= 탭 ④ 추천 ================= */
@@ -9813,7 +10050,7 @@ function renderReco(C){
 /* ================= 탭 ⑤ 프로필 ================= */
 function renderProfile(C){
   const p=C.p;
-  $('#t-profile').innerHTML=authHTML()+sec('프로필','내 프로필','',`
+  $('#t-profile').innerHTML=sec('프로필','내 프로필','',`
     <div class="prof-top"><div class="avatar e${C.A.meE}">${svg(GAN[C.me],64)}</div><div><h3>${p.name||'이름 없음'}</h3>
       <div class="pmeta">${p.y}.${p.m}.${p.d} ${p.lunar?'(음력)':'(양력)'} ${p.noTime?'· 시간 모름':`· ${String(p.h).padStart(2,'0')}:${String(p.mi).padStart(2,'0')}`} · ${p.sex==='F'?'여':'남'}</div>
       <div class="ptype"><span class="tbadge t${C.A.meE}">${typeName(C.me,p.sex)}</span>${SHORT[GAN[C.me]]}</div></div></div>
@@ -9823,15 +10060,17 @@ function renderProfile(C){
       <div class="frow"><label>지역</label><input type="text" id="pRegion" maxlength="20" placeholder="예) 서울 동작" value="${p.region||''}"></div>
       <div class="frow"><label>직업</label><input type="text" id="pJob" maxlength="20" placeholder="예) 광고 기획" value="${p.job||''}"></div>
       <div style="padding:10px 0"><label style="font-family:var(--serif);font-weight:700;color:var(--navy);font-size:14.5px">자기소개</label><textarea id="pIntro" maxlength="200" placeholder="나를 한 줄로 소개해주세요">${p.intro||''}</textarea></div>
+      <div class="toggle"><span>매칭 후보 등록<small style="display:block;font-size:12px;color:var(--muted)">매칭이 열리면 잘 맞는 사람에게 추천받기</small></span><label class="switch"><input type="checkbox" id="pPool" ${p.matchPool?'checked':''}><span></span></label></div>
       <div class="toggle"><span>매칭에 내 카드 공개<small style="display:block;font-size:12px;color:var(--muted)">생년월일·시간은 공개되지 않아요</small></span><label class="switch"><input type="checkbox" id="pOpen" ${p.matchOpen?'checked':''}><span></span></label></div>
     </div>
     <button class="btn" id="saveProf">저장하기</button>
     <p class="hint">지금은 이 기기에만 저장돼요. 서버를 연결하면 실제 매칭에 쓰여요.</p>`)+
   sec('관심','받은 관심 · 보낸 관심','',`<p class="muted" style="text-align:center">아직 없어요. 실제 매칭이 열리면 여기에 표시돼요.</p>`)+
-  `<div class="small-links"><button data-policy>개인정보처리방침</button><button id="resetAll">내 정보 모두 지우기</button></div><footer>재미로 보는 사주 유형 풀이예요. 정통 명리 상담을 대신하지 않아요.</footer>`;
+  authHTML()+`<div class="small-links"><button data-policy>개인정보처리방침</button><button id="resetAll">내 정보 모두 지우기</button></div><footer>재미로 보는 사주 유형 풀이예요. 정통 명리 상담을 대신하지 않아요.</footer>`;
   bindAuth();
   $('#editBirth').onclick=()=>showForm(p);
   $('#saveProf').onclick=()=>{Object.assign(p,{region:$('#pRegion').value.trim(),job:$('#pJob').value.trim(),intro:$('#pIntro').value.trim(),});Store.save(p);renderMatch(C);toast('저장했어요');};
+  $('#pPool').onchange=e=>{ p.matchPool=e.target.checked; p.consent={...(p.consent||{}),pool:p.matchPool?new Date().toISOString():null}; Store.save(p); toast(p.matchPool?'매칭 후보로 등록했어요 💌':'매칭 후보 등록을 취소했어요'); };
   $('#pOpen').onchange=e=>{ if(e.target.checked){ e.target.checked=false; go('match'); setTimeout(()=>{const g=document.getElementById('gate');if(g)g.scrollIntoView({behavior:'smooth'});},50); }
     else { p.matchOpen=false; if(p.consent) p.consent.match=null; Store.save(p); renderMatch(C); toast('매칭 공개를 껐어요'); } };
   $('#resetAll').onclick=async()=>{if(confirm(USER?'계정에 저장된 내 정보와 저장한 사람들까지 모두 지울까요? 되돌릴 수 없어요.':'이 기기에 저장된 내 정보와 저장한 사람들을 모두 지울까요?')){
@@ -9841,9 +10080,20 @@ function renderProfile(C){
 
 /* ================= 화면 전환 ================= */
 let CUR=null;
+const VIS_KEY='yeodeol_visited';
+function visited(){try{return JSON.parse(localStorage.getItem(VIS_KEY)||'[]');}catch(e){return [];}}
+function markVisited(tab){const v=visited();if(!v.includes(tab)){v.push(tab);try{localStorage.setItem(VIS_KEY,JSON.stringify(v));}catch(e){}}updateDots();}
+function updateDots(){const v=visited();$$('.tabbar button').forEach(b=>b.classList.toggle('dot',!!CUR&&!v.includes(b.dataset.tab)));}
+function showCoach(){
+  if(visited().length>1||document.getElementById('coach')) return;
+  const c=document.createElement('div');c.id='coach';c.className='coach';
+  c.innerHTML='<b>아래 탭도 눌러보세요 👇</b><span>나랑 잘 맞는 사람 · 오늘의 기운 · 사주 기초가 숨어 있어요</span>';
+  document.body.appendChild(c);c.onclick=()=>c.remove();setTimeout(()=>{if(c.parentNode)c.remove();},9000);
+}
 function go(tab){
   $$('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+tab));
   $$('.tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  if(CUR) markVisited(tab); if(tab!=='saju'){const c=document.getElementById('coach');if(c)c.remove();}
   window.scrollTo(0,0);
 }
 $$('.tabbar button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
@@ -9855,7 +10105,7 @@ function startApp(p,firstTab){
   $('#sajuForm').style.display='none'; $('#sajuView').style.display='block';
   $('#meChip').textContent=`${p.name?p.name+' · ':''}${typeName(C.me,p.sex)}`;
   renderBasic(C); renderSaju(C); renderMatch(C); renderReco(C); renderProfile(C);
-  go(firstTab||'saju');
+  go(firstTab||'saju'); updateDots(); setTimeout(showCoach,1200);
   if(!(p.consent&&p.consent.privacy)){ openSheet(`<h3 style="font-family:var(--serif);font-weight:900;font-size:20px;margin-bottom:8px">개인정보 수집·이용 동의</h3>
     <p class="muted" style="font-size:14px">서비스 이용을 위해 동의가 필요해요.</p><ul class="show-list"><li class="y">수집 항목: 이름(또는 닉네임), 성별, 생년월일, 양력/음력 · 선택: 태어난 시간</li><li class="y">이용 목적: 사주 풀이와 궁합 결과 제공</li><li class="y">보관: 정보 삭제 시까지 (지금은 이 기기에만 저장)</li></ul>
     <button class="go" id="lateAgree">동의하고 계속하기</button><button class="btn line" id="lateNo">동의하지 않음 (내 정보 지우기)</button><p class="hint"><button class="linkbtn" data-policy>개인정보처리방침 보기</button></p>`);
@@ -9881,7 +10131,7 @@ function showForm(p){
   if(p){ $('#nm').value=p.name||''; $('#y').value=p.y; $('#m').value=p.m; $('#d').value=p.d; $('#hh').value=p.h; $('#mm').value=p.mi;
     document.querySelector(`input[name=sex][value=${p.sex}]`).checked=true; document.querySelector(`input[name=cal][value=${p.lunar?'lunar':'solar'}]`).checked=true;
     $('#leap').checked=!!p.leap; $('#noTime').checked=!!p.noTime; $('#adj').checked=p.adj!==false; $('#leapWrap').style.display=p.lunar?'inline-flex':'none';
-    $('#hh').disabled=$('#mm').disabled=!!p.noTime; $('#agree').checked=!!(p.consent&&p.consent.privacy); }
+    $('#hh').disabled=$('#mm').disabled=!!p.noTime; $('#agree').checked=!!(p.consent&&p.consent.privacy); $('#agreePool').checked=!!p.matchPool; $('#agreeAll').checked=$('#agree').checked&&$('#agreePool').checked; }
   go('saju');
 }
 
@@ -9890,6 +10140,9 @@ fill('#m',1,12,i=>i,1); fill('#d',1,31,i=>i,1);
 fill('#hh',0,23,i=>String(i).padStart(2,'0'),12); fill('#mm',0,59,i=>String(i).padStart(2,'0'),0);
 $$('input[name=cal]').forEach(r=>r.onchange=()=>{$('#leapWrap').style.display=document.querySelector('input[name=cal]:checked').value==='lunar'?'inline-flex':'none';});
 $('#noTime').onchange=e=>{$('#hh').disabled=$('#mm').disabled=e.target.checked;};
+const syncAll=()=>{$('#agreeAll').checked=$('#agree').checked&&$('#agreePool').checked;};
+$('#agreeAll').onchange=e=>{$('#agree').checked=$('#agreePool').checked=e.target.checked;};
+$('#agree').addEventListener('change',syncAll); $('#agreePool').addEventListener('change',syncAll);
 $('#cancelEdit').onclick=()=>{if(CUR){$('#sajuForm').style.display='none';$('#sajuView').style.display='block';go('profile');}};
 $('#go').onclick=()=>{
   const old=Store.load()||{};
@@ -9899,9 +10152,10 @@ $('#go').onclick=()=>{
   if(!p.y||p.y<1900||p.y>2100){alert('태어난 연도를 1900~2100 사이로 넣어주세요.');return;}
   if(!$('#agree').checked){toast('개인정보 수집·이용에 동의해주세요');$('#agree').closest('.consent').classList.add('shake');setTimeout(()=>$('.consent').classList.remove('shake'),500);return;}
   p.consent={...(old.consent||{}),privacy:old.consent&&old.consent.privacy||new Date().toISOString()};
+  p.matchPool=$('#agreePool').checked; p.consent.pool=p.matchPool?(old.consent&&old.consent.pool||new Date().toISOString()):null;
   if(typeof Solar==='undefined'){alert('계산 엔진을 불러오지 못했어요. 새로고침 후 다시 해주세요.');return;}
   try{ computeAll(p); }catch(e){ alert('날짜를 다시 확인해주세요. (음력 날짜·윤달이 맞는지도 확인!)'); return; }
-  Store.save(p); startApp(p,'saju');
+  Store.save(p); startApp(p,'saju'); if(typeof logLookup==='function') logLookup(p); if(typeof ensureGuest==='function') ensureGuest(p);
 };
 
 /* ================= Supabase 연결 (로그인 + 서버 저장) ================= */
@@ -9917,12 +10171,13 @@ function toRow(p){
   return {id:USER.id,nickname:(p.name||'익명').slice(0,20),sex:p.sex,birth_y:p.y,birth_m:p.m,birth_d:p.d,
     birth_h:p.noTime?null:p.h,birth_mi:p.noTime?null:p.mi,no_time:!!p.noTime,lunar:!!p.lunar,leap:!!p.leap,adj:p.adj!==false,
     day_stem:ds,region:p.region||null,job:p.job||null,intro:p.intro||null,match_open:!!p.matchOpen,
-    consent_privacy_at:(p.consent&&p.consent.privacy)||new Date().toISOString(),consent_match_at:(p.consent&&p.consent.match)||null,adult:!!(p.consent&&p.consent.adult)};
+    consent_privacy_at:(p.consent&&p.consent.privacy)||new Date().toISOString(),consent_match_at:(p.consent&&p.consent.match)||null,adult:!!(p.consent&&p.consent.adult),
+    match_pool:!!(p.matchPool&&p.consent&&p.consent.pool),consent_pool_at:(p.matchPool&&p.consent&&p.consent.pool)||null};
 }
 function fromRow(r){
   return {name:r.nickname==='익명'?'':r.nickname,sex:r.sex,y:r.birth_y,m:r.birth_m,d:r.birth_d,h:r.birth_h??12,mi:r.birth_mi??0,noTime:r.no_time,
     lunar:r.lunar,leap:r.leap,adj:r.adj,region:r.region||'',job:r.job||'',intro:r.intro||'',matchOpen:r.match_open,
-    consent:{privacy:r.consent_privacy_at,match:r.consent_match_at,adult:r.adult}};
+    matchPool:!!r.match_pool,consent:{privacy:r.consent_privacy_at,match:r.consent_match_at,adult:r.adult,pool:r.consent_pool_at}};
 }
 const personRow=s=>({nickname:(s.name||'').slice(0,20)||null,sex:s.sex,birth_y:s.y,birth_m:s.m,birth_d:s.d,birth_h:s.noTime?null:s.h,birth_mi:s.noTime?null:s.mi,no_time:!!s.noTime,lunar:!!s.lunar});
 const personFrom=r=>({sid:r.id,name:r.nickname||'',sex:r.sex,y:r.birth_y,m:r.birth_m,d:r.birth_d,h:r.birth_h??12,mi:r.birth_mi??0,noTime:r.no_time,lunar:r.lunar,leap:false,adj:true});
@@ -9934,6 +10189,7 @@ async function pushNow(p){
   if(!sb||!USER) return;
   if(!p||!p.y){setSync('⚠️ 아직 생일 정보가 없어요. 내 사주 탭에서 먼저 입력해주세요.');return;}
   if(!(p.consent&&p.consent.privacy)){setSync('⚠️ 개인정보 동의 기록이 없어요. 내 사주 탭 → 생일 정보 수정에서 동의 후 다시 저장해주세요.');return;}
+  if(ageOf(p)<14){setSync('만 14세 미만이라 이 기기에만 저장해요.');return;}
   setSync('저장 중…');
   const {error}=await sb.from('profiles').upsert(toRow(p));
   if(error){console.error(error);setSync(`❌ 저장 실패: ${error.message}${error.details?' · '+error.details:''}${error.hint?' · '+error.hint:''}${error.code?' ('+error.code+')':''}`);toast('서버 저장 실패');}
@@ -9955,7 +10211,7 @@ async function pullFromServer(){
   if(!sb||!USER) return;
   const local=Store.load();
   const {data,error}=await sb.from('profiles').select('*').eq('id',USER.id).maybeSingle();
-  if(error){console.error(error);toast('서버에서 불러오기 실패');return;}
+  if(error){console.error(error);const msg=`❌ 불러오기 실패: ${error.message}${error.code?' ('+error.code+')':''}${error.hint?' · '+error.hint:''}`;setSync(msg);toast('서버에서 불러오기 실패 — 프로필 탭에서 자세히 보기');return;}
   if(data){ const p={...(local||{}),...fromRow(data)}; Store.save(p); startApp(p, CUR?currentTab():'saju'); }
   else { await pushNow(local); }
   // 내 사람들: 기기에만 있던 사람은 올리고, 서버 목록으로 맞추기
@@ -9963,6 +10219,19 @@ async function pullFromServer(){
   for(const s of loc.filter(x=>!x.sid)){ await pushPerson(s); }
   const r=await sb.from('saved_people').select('*').order('created_at',{ascending:false});
   if(!r.error){ PeopleStore.save(r.data.map(personFrom)); if(CUR) renderMatch(CUR); }
+}
+function ageOf(p){ try{ const s=computeAll(p).R.solar; return age(s.getYear(),s.getMonth(),s.getDay()); }catch(e){ return 0; } }
+async function ensureGuest(p){
+  if(!sb||!p||!(p.consent&&p.consent.privacy)) return;
+  if(ageOf(p)<14){ setSync('만 14세 미만이라 이 기기에만 저장해요.'); return; }
+  if(!USER){ const {data,error}=await sb.auth.signInAnonymously(); if(error){ console.warn(error); setSync('⚠️ 서버 저장이 꺼져 있어요: '+error.message); return; } USER=data.user; }
+  await pushNow(p);
+}
+async function logLookup(p){
+  if(!sb) return;
+  try{ const C=computeAll(p), s=C.R.solar, a=age(s.getYear(),s.getMonth(),s.getDay());
+    await sb.from('lookups').insert({day_stem:C.me,day_branch:C.P[2].z,sex:p.sex,age_group:Math.max(0,Math.min(100,Math.floor(a/10)*10)),has_time:!p.noTime,lunar:!!p.lunar});
+  }catch(e){}
 }
 function currentTab(){const t=document.querySelector('.tab.on');return t?t.id.replace('t-',''):'saju';}
 
@@ -9972,8 +10241,9 @@ async function initAuth(){
     const {data:{session}}=await sb.auth.getSession();
     USER=session?session.user:null;
     sb.auth.onAuthStateChange((ev,s)=>{const u=s?s.user:null;const changed=(u&&u.id)!==(USER&&USER.id);USER=u;
-      if(changed){ if(USER) pullFromServer(); if(CUR) renderProfile(CUR); else renderAuthOnly(); }});
-    if(USER) await pullFromServer();
+      if(changed){ if(USER) pullFromServer().then(()=>{let pend=null;try{pend=localStorage.getItem('yeodeol_pending_open');}catch(e){} if(pend&&CUR&&!CUR.p.matchOpen&&USER&&!USER.is_anonymous) finishOpen(CUR);}); if(CUR) renderProfile(CUR); else renderAuthOnly(); }});
+    if(!USER){ const lp=Store.load(); if(lp&&lp.y) await ensureGuest(lp); }
+    else if(USER){ await pullFromServer(); let pend=null;try{pend=localStorage.getItem('yeodeol_pending_open');}catch(e){} if(pend&&CUR&&!CUR.p.matchOpen&&!USER.is_anonymous) finishOpen(CUR); }
     if(CUR) renderProfile(CUR); else renderAuthOnly();
   }catch(e){console.error(e);}
 }
@@ -9981,17 +10251,22 @@ async function initAuth(){
 /* 프로필 탭 상단 로그인 카드 */
 function authHTML(){
   if(!sb) return '';
+  if(USER&&USER.is_anonymous) return sec('계정','비회원으로 저장 중','',`<p class="sync" id="syncStatus">${SYNC||'저장 상태 확인 중…'}</p>
+    <p class="hint">지금은 이 기기에 연결된 비회원 기록이에요. 이메일로 가입하면 다른 기기에서도 보고, 매칭도 쓸 수 있어요.</p>${authForm()}`);
   if(USER) return sec('계정','로그인됨','',`<p style="text-align:center"><b>${USER.email}</b></p>
     <p class="sync" id="syncStatus">${SYNC||'저장 상태 확인 중…'}</p>
     <p class="hint">내 정보와 저장한 사람들이 계정에 저장돼서, 다른 기기에서도 그대로 볼 수 있어요.</p>
     <button class="btn" id="syncBtn">지금 계정에 저장하기</button><button class="btn line" id="logoutBtn">로그아웃</button>`);
-  return sec('계정','로그인 · 회원가입','로그인하면 폰을 바꿔도 내 정보가 그대로 남아요',`
+  return sec('계정','로그인 · 회원가입','매칭을 쓰거나, 폰을 바꿔도 내 정보를 남기고 싶을 때',authForm());
+}
+function authForm(){
+  return `
     <div class="form2">
       <div class="frow"><label for="aEmail">이메일</label><input type="text" id="aEmail" inputmode="email" autocomplete="email" placeholder="you@example.com"></div>
       <div class="frow"><label for="aPw">비밀번호</label><input type="password" id="aPw" autocomplete="current-password" placeholder="6자 이상"></div>
     </div>
     <button class="go" id="loginBtn">로그인</button><button class="btn line" id="signupBtn">처음이에요 · 회원가입</button>
-    <p class="hint">가입하면 인증 메일이 가요. 메일의 링크를 누르면 가입이 끝나요.</p>`);
+    <p class="hint">가입하면 인증 메일이 가요. 메일의 링크를 누르면 가입이 끝나요.</p>`;
 }
 function bindAuth(){
   if(!sb) return;
@@ -9999,11 +10274,12 @@ function bindAuth(){
   const lo=$('#logoutBtn'); if(lo) lo.onclick=async()=>{await sb.auth.signOut();USER=null;toast('로그아웃했어요');if(CUR)renderProfile(CUR);};
   const li=$('#loginBtn'), su=$('#signupBtn'); if(!li) return;
   const vals=()=>({email:$('#aEmail').value.trim(),password:$('#aPw').value});
+  const dropGuest=async()=>{ if(USER&&USER.is_anonymous){ await sb.from('saved_people').delete().eq('owner',USER.id); await sb.from('profiles').delete().eq('id',USER.id); await sb.auth.signOut(); USER=null; } };
   li.onclick=async()=>{const v=vals(); if(!v.email||!v.password){toast('이메일과 비밀번호를 넣어주세요');return;}
-    li.disabled=true; const {error}=await sb.auth.signInWithPassword(v); li.disabled=false;
+    li.disabled=true; await dropGuest(); const {error}=await sb.auth.signInWithPassword(v); li.disabled=false;
     if(error) toast(ERR_KO(error.message)); else toast('로그인했어요');};
   su.onclick=async()=>{const v=vals(); if(!v.email||v.password.length<6){toast('이메일과 6자 이상 비밀번호를 넣어주세요');return;}
-    su.disabled=true; const {data,error}=await sb.auth.signUp({...v,options:{emailRedirectTo:location.origin+location.pathname}}); su.disabled=false;
+    su.disabled=true; await dropGuest(); const {data,error}=await sb.auth.signUp({...v,options:{emailRedirectTo:location.origin+location.pathname}}); su.disabled=false;
     if(error) toast(ERR_KO(error.message)); else if(data.session) toast('가입했어요!'); else openSheet(`<h3 style="font-family:var(--serif);font-weight:900;font-size:20px">메일함을 확인해주세요 ✉️</h3><p style="margin-top:8px"><b>${v.email}</b>로 인증 메일을 보냈어요. 메일의 링크를 누르면 이 앱으로 돌아오면서 로그인돼요.</p><p class="hint">메일이 안 보이면 스팸함도 확인해주세요.</p>`);};
 }
 function renderAuthOnly(){ const t=$('#t-profile'); if(!t||CUR) return; t.innerHTML=authHTML()+emptyState('내 프로필을 만들려면')+`<footer>재미로 보는 사주 유형 풀이예요. 정통 명리 상담을 대신하지 않아요.</footer>`; bindAuth(); }
