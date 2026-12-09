@@ -525,7 +525,7 @@
   .grow-num em{display:block;font-style:normal;font-family:var(--serif);font-weight:900;font-size:22px;color:var(--red)}.grow-num small{font-size:11px;color:var(--muted)}
   .grow p{font-size:13.5px;color:var(--muted)}
   .hub{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px}
-  .hub div{text-align:center;background:var(--navy);color:#F3E7CD;border-radius:8px;padding:10px 2px}
+  .hub div,.hub button{text-align:center;background:var(--navy);color:#F3E7CD;border-radius:8px;padding:10px 2px}
   .hub em{display:block;font-style:normal;font-family:var(--serif);font-weight:900;font-size:26px;color:#fff;line-height:1.2}.hub small{font-size:11.5px;opacity:.85}
   .inb{display:flex;gap:10px;align-items:center}.inb.hot{border:1.5px solid var(--gold);background:#F6EAD2}
   .inb-main{flex:1;min-width:0;display:flex;gap:10px;align-items:center;background:none;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:0}
@@ -614,6 +614,26 @@
   .mmore .ghosts{display:flex;flex:none}.mmore .ghosts i{width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid #FBF6EA;margin-left:-10px;filter:blur(1.5px) grayscale(.4);opacity:.8}
   .mmore .ghosts i:first-child{margin-left:0}.mmore .ghosts svg{width:34px;height:34px}
   .mmore b{display:block;font-family:var(--serif);font-size:14.5px;color:var(--navy)}.mmore small{font-size:12px;color:var(--muted)}
+  .rs-top{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center}
+  .rs-top .avatar{width:72px;height:72px}.rs-id{min-width:0}.rs-id h3{font-family:var(--serif);font-weight:900;font-size:19px;display:flex;align-items:center;gap:6px}
+  .rs-id .pmeta{font-size:12.5px}.rs-id .ptype{font-size:12.5px;margin-top:2px}
+  .rs-score{text-align:center;border-left:1px dashed var(--line);padding-left:12px}.rs-score b{display:block;font-family:var(--serif);font-weight:900;font-size:34px;color:var(--red);line-height:1}.rs-score small{font-size:11px;color:var(--muted)}
+  .rs-why{background:#FBF6EA;border-radius:8px;padding:10px 12px;margin:14px 0 10px}
+  .rs-why p{font-size:13.5px;line-height:1.55;display:flex;gap:6px;margin:3px 0}.rs-why p span{color:var(--red);font-weight:900}
+  .rs-why small{display:block;font-size:11px;color:var(--muted);margin-top:6px}
+  .mstep{display:flex;align-items:center;margin:14px 0 6px}
+  .mstep>div{flex:none;text-align:center;width:72px;opacity:.45}.mstep>div i{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 3px;border-radius:50%;background:var(--soft);font-style:normal;font-size:16px;border:1px solid var(--line)}
+  .mstep>div span{font-size:11px;font-weight:700}
+  .mstep>div.done,.mstep>div.now{opacity:1}.mstep>div.done i{background:#F6EAD2;border-color:var(--gold)}.mstep>div.now i{border:2px solid var(--red)}
+  .mstep em{flex:1;height:2px;background:var(--line);margin-top:-16px}
+  .mnote{font-size:13px;color:var(--muted);text-align:center;margin:6px 0 0;line-height:1.5}.mnote.hot{color:var(--red);font-weight:700}
+  .matched small{display:block;font-size:12px;color:var(--muted);margin-top:6px}
+  .rs-more{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+  .rs-more summary{list-style:none;cursor:pointer;font-family:var(--serif);font-weight:900;font-size:15px;color:var(--navy);display:flex;justify-content:space-between}
+  .rs-more summary::-webkit-details-marker{display:none}.rs-more[open] summary span{transform:rotate(180deg)}
+  .hub button{font:inherit;border:0;cursor:pointer}
+  .hub button.on{background:var(--red)}
+  .sendbtn.lock{background:var(--soft);color:var(--muted);border:1px solid var(--line)}
   .small-links{display:flex;justify-content:center;gap:16px;margin-top:6px;font-size:13px}
   .small-links button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}
 
@@ -710,7 +730,7 @@
     <p class="hero-sub">생일만 넣으면 <b>내 여덟 글자</b>를 쉽게 풀고, <b>나랑 잘 맞는 사람</b>까지 찾아드려요.</p>
 
     <div class="form" id="form">
-      <div class="frow"><label for="nm">이름<small>선택</small></label><input type="text" id="nm" maxlength="10" placeholder="이름 또는 닉네임"></div>
+      <div class="frow"><label for="nm">이름<small>필수 · 실명</small></label><input type="text" id="nm" maxlength="30" placeholder="예) 이수빈"></div>
       <div class="frow"><label>성별</label>
         <div class="inl"><label class="chk"><input type="radio" name="sex" value="F" checked> 여</label><label class="chk"><input type="radio" name="sex" value="M"> 남</label></div></div>
       <div class="frow"><label>생년월일</label>
@@ -10145,20 +10165,28 @@ function myAge(C){const s=C.R.solar;return age(s.getYear(),s.getMonth(),s.getDay
 function myCard(C,o){
   const p={...C.p,...(o||{})};
   return `<div class="pcard mycard"><div class="avatar e${C.A.meE}">${faceSVG(C.me,C.p.sex,60)}</div>
-    <div><div class="ptop"><b>${p.name||'닉네임'}</b></div><div class="pmeta">${myAge(C)}세${p.region?' · '+p.region:''}${p.job?' · '+p.job:''}</div>
+    <div><div class="ptop"><b>${p.name||'이름'}</b></div><div class="pmeta">${myAge(C)}세${p.region?' · '+p.region:''}${p.job?' · '+p.job:''}</div>
     <div class="ptype"><span class="tbadge t${C.A.meE}">${typeName(C.me,C.p.sex)}</span>${SHORT[GAN[C.me]]}</div>${p.insta?instaHTML(p.insta):''}</div>
     <div class="score"><b>??</b><small>궁합</small></div></div>`;
 }
 function regionOptions(sel){return `<option value="">선택</option>`+REGIONS.map(r=>`<option${r===sel?' selected':''}>${r}</option>`).join('');}
 function profileFields(p,pre){
-  const k=p.contact?ckind(p.contact):'kakao';
+  const k=p.contact?ckind(p.contact):'insta';
   return `<div class="form2 pf">
-    <div class="frow"><label for="${pre}Nm">닉네임<small>필수</small></label><input type="text" id="${pre}Nm" maxlength="10" value="${p.name||''}" placeholder="다른 사람에게 보일 이름"></div>
+    <div class="frow"><label for="${pre}Nm">이름<small>필수 · 실명</small></label><input type="text" id="${pre}Nm" maxlength="30" value="${p.name||''}" placeholder="예) 이수빈"></div>
     <div class="frow"><label for="${pre}Rg">지역<small>필수</small></label><input type="text" id="${pre}Rg" list="rgList" maxlength="20" value="${p.region||''}" placeholder="예) 서울, 부산, Tokyo"><datalist id="rgList">${REGIONS.map(r=>`<option value="${r}">`).join('')}</datalist></div>
     <div class="frow"><label for="${pre}Job">직업<small>필수</small></label><input type="text" id="${pre}Job" maxlength="20" value="${p.job||''}" placeholder="예) 광고 기획, 개발자"></div>
     <div class="frow"><label for="${pre}Ig">인스타<small>선택</small></label><input type="text" id="${pre}Ig" maxlength="31" value="${cdisp(p.insta)}" placeholder="아이디 · 카드에 명함처럼 보여요"></div>
-    <div class="frow"><label for="${pre}Ct">연락처<small>필수</small></label><div class="ctin"><select id="${pre}Ck"><option value="kakao"${k==='kakao'?' selected':''}>카톡 ID</option><option value="insta"${k==='insta'?' selected':''}>인스타 DM</option><option value="open"${k==='open'?' selected':''}>오픈채팅</option></select><input type="text" id="${pre}Ct" maxlength="100" value="${cdisp(p.contact)}" placeholder="매칭되면 공개돼요"></div></div>
-  </div><p class="cdet" style="margin:2px 0 0 0">인스타는 카드에 보이고, <b>연락처는 서로 매칭된 사람에게만</b> 공개돼요.</p>`;
+    <div class="frow"><label for="${pre}Ct">연락처<small>필수</small></label><div class="ctin"><select id="${pre}Ck"><option value="insta"${k==='insta'?' selected':''}>인스타 DM</option><option value="kakao"${k==='kakao'?' selected':''}>카톡 ID</option><option value="open"${k==='open'?' selected':''}>오픈채팅</option></select><input type="text" id="${pre}Ct" maxlength="100" value="${cdisp(p.contact)}" placeholder="매칭되면 공개돼요"></div></div>
+  </div><p class="cdet" style="margin:2px 0 0 0">인스타는 카드에 명함처럼 보여요. 인스타를 쓰면 연락처도 자동으로 인스타 DM이 돼요. <b>연락처는 서로 매칭된 사람에게만</b> 공개돼요.</p>`;
+}
+const CT_PH={insta:'인스타 아이디',kakao:'카톡 아이디',open:'open.kakao.com/… 링크'};
+function bindContactSync(pre){
+  const ig=$('#'+pre+'Ig'), ck=$('#'+pre+'Ck'), ct=$('#'+pre+'Ct'); if(!ig||!ck||!ct) return;
+  const ph=()=>{ ct.placeholder=CT_PH[ck.value]+' · 매칭되면 공개'; };
+  ig.addEventListener('input',()=>{ if(ck.value==='insta'||!ct.value.trim()){ ck.value='insta'; ct.value=ig.value.trim().replace(/^@/,''); ph(); } });
+  ck.addEventListener('change',()=>{ ct.value=(ck.value==='insta'&&ig.value.trim())?ig.value.trim().replace(/^@/,''):''; ph(); ct.focus(); });
+  ph();
 }
 function readFields(pre){
   const ig=$('#'+pre+'Ig').value.trim().replace(/^@/,''), kind=$('#'+pre+'Ck').value;
@@ -10166,7 +10194,7 @@ function readFields(pre){
   return {name:$('#'+pre+'Nm').value.trim(),region:$('#'+pre+'Rg').value.trim(),job:$('#'+pre+'Job').value.trim(),
     insta:ig?(/^[A-Za-z0-9._]{2,30}$/.test(ig)?ig:null):'',contact:normContactK(kind,raw)};
 }
-function fieldsOk(f){ if(!f.name) return '닉네임을 넣어주세요'; if(!f.region) return '지역을 넣어주세요'; if(!f.job) return '직업을 넣어주세요';
+function fieldsOk(f){ if(!nameOk(f.name)) return NAME_ERR; if(!f.region) return '지역을 넣어주세요'; if(!f.job) return '직업을 넣어주세요';
   if(f.insta===null) return '인스타 아이디를 확인해주세요 (영문·숫자·._)';
   if(f.contact===null) return '연락처 형식을 확인해주세요 (아이디 또는 open.kakao.com 링크)'; if(!f.contact) return '매칭되면 공개할 연락처를 넣어주세요'; return ''; }
 
@@ -10193,7 +10221,7 @@ function renderMatch(C){
       <p class="hint">공개하지 않아도 사주 풀이와 궁합 계산기는 그대로 쓸 수 있어요.</p>`}</section>`;
   }else{
     body=`<section class="frame">${introLine}
-      <div class="mycontact" style="margin-top:12px"><div class="mc-row"><span>💌 내 연락 수단</span><b id="mcVal">${C.p.contact?contactHTML(C.p.contact):'아직 없어요'}</b><button class="linkbtn" id="mcEdit">수정</button></div></div>
+      <div class="mycontact" style="margin-top:12px"><div class="mc-row"><span>💌 매칭되면 공개</span><b id="mcVal">${C.p.contact?contactHTML(C.p.contact):'아직 없어요'}</b><button class="linkbtn" id="mcEdit">수정</button></div></div>
       <div class="sub-title" style="margin-top:16px">${love?'나와 잘 맞는 사람':'나를 채워주는 사람'}</div>
       <p class="cdet" style="margin:0 0 8px 0">궁합 높은 순서 · 서로 매칭을 보내면 연락처가 열려요</p>
       <div id="realList"></div></section>`;
@@ -10206,7 +10234,7 @@ function renderMatch(C){
 function bindGate(C){
   const b=$('#openMatch'); if(!b) return;
   const prev=()=>{const f=readFields('g');$('#gPrev').innerHTML=myCard(C,{...f,contact:''});};
-  ['gNm','gJob','gRg','gIg'].forEach(id=>$('#'+id).addEventListener('input',prev)); $('#gRg').addEventListener('change',prev);
+  ['gNm','gJob','gRg','gIg'].forEach(id=>$('#'+id).addEventListener('input',prev)); bindContactSync('g'); $('#gRg').addEventListener('change',prev);
   const gb=$('#openMatchG'); if(gb) gb.onclick=()=>{b._prov='google';b.onclick();};
   b.onclick=()=>{
     const prov=b._prov||'kakao'; b._prov=null;
@@ -10272,15 +10300,16 @@ function rowHTML(C,c,mode,score,why,tag){
   return `<div class="mrow">
     <button class="mrow-main" data-open="${c.id}|${mode}"><span class="avatar e${GE[c.day_stem]}">${faceSVG(c.day_stem,c.sex,56)}</span>
       <span class="mrow-tx"><span class="mrow-n"><b>${c.nickname||'익명'}</b>${tag?`<em class="mtag ${mode}">${tag}</em>`:c.pool?`<em class="mtag pool">비공개</em>`:''}</span><small>${c.age}세${c.region?' · '+c.region:''}${c.job?' · '+c.job:''}${c.insta?' · 📷 '+cdisp(c.insta):''}</small>
-      <span class="ptype"><span class="tbadge t${GE[c.day_stem]}">${typeName(c.day_stem,c.sex)}</span>${why||SHORT[GAN[c.day_stem]]}</span></span></button>
+      <span class="ptype"><span class="tbadge t${GE[c.day_stem]}">${typeName(c.day_stem,c.sex)}</span>${why?why.split(' — ')[0]:SHORT[GAN[c.day_stem]]}</span></span></button>
     <div class="mrow-side"><b>${score}</b>
-      ${matched?`<button class="sendbtn done" data-open="${c.id}|${mode}">연락처 보기</button>`:sent?`<button class="sendbtn sent" disabled>보냄 ✓</button>`:`<button class="sendbtn" data-send="${c.id}|${mode}">${c.pool?'관심 보내기':'매칭 보내기'}</button>`}</div></div>`;
+      ${matched?`<button class="sendbtn done" data-open="${c.id}|${mode}">연락처 보기</button>`:sent?`<button class="sendbtn sent" disabled>보냄 ✓</button>`:c.pool?`<button class="sendbtn lock" disabled>🔒 공개 전</button>`:`<button class="sendbtn" data-send="${c.id}|${mode}">매칭 보내기</button>`}</div></div>`;
 }
 function bindRows(C,root){
   $$(root+' [data-open]').forEach(b=>b.onclick=()=>{const [id,mode]=b.dataset.open.split('|');const c=REAL&&REAL.cards.find(x=>x.id===id);if(c)openReal(C,c,mode);});
   $$(root+' [data-send]').forEach(b=>b.onclick=e=>{e.stopPropagation();const [id,mode]=b.dataset.send.split('|');const c=REAL&&REAL.cards.find(x=>x.id===id);if(c)sendMatch(C,c,mode,b);});
 }
 async function sendMatch(C,c,mode,btn){
+  if(c&&c.pool){ toast('아직 카드를 열지 않은 분이에요'); return; }
   if(!isKakao()){ toast('매칭은 카카오로 시작한 뒤에 보낼 수 있어요'); go('match'); return; }
   if(btn){btn.disabled=true;btn.textContent='보내는 중…';}
   const {error}=await sb.from('likes').insert({to_id:c.id,mode});
@@ -10308,15 +10337,26 @@ async function renderReal(C){
 function openReal(C,c,mode){
   mode=mode||matchMode;
   const r=lightCompat(C,c.day_stem,mode), key=c.id+'|'+mode, m=MATCHES.find(x=>x.id===c.id&&x.mode===mode);
-  openSheet(`<div class="prof-top" style="margin-bottom:10px"><div class="avatar e${GE[c.day_stem]}">${faceSVG(c.day_stem,c.sex,84)}</div><div><h3>${c.nickname||'익명'}</h3>
-    <div class="pmeta">${c.age}세${c.region?' · '+c.region:''}${c.job?' · '+c.job:''}</div><div class="ptype"><span class="tbadge t${GE[c.day_stem]}">${typeName(c.day_stem,c.sex)}</span>${SHORT[GAN[c.day_stem]]}</div></div></div>
-    ${c.intro?`<div class="quote">${c.intro}</div>`:''}${c.insta?`<p style="text-align:center;margin:6px 0">${instaHTML(c.insta)}</p>`:''}
-    ${c.pool?`<p class="cdet" style="text-align:center;margin:4px 0 8px">아직 카드를 공개하지 않은 매칭 후보예요. 관심을 보내두면 카드를 공개할 때 바로 확인해요.</p>`:''}
-    ${m?`<div class="matched"><b>🎉 매칭 성사!</b><p>${m.contact?`연락처: <b>${contactHTML(m.contact)}</b>`:'상대가 연락처를 남기지 않았어요.'}</p></div>`
-      :`<button class="btn red" id="likeReal" ${LIKED.has(key)?'disabled':''}>${LIKED.has(key)?'보냈어요 ✓':c.pool?'관심 보내기 💌':'매칭 보내기 💌'}</button>`}
-    <div class="cp-score"><div><b>${r.score}</b>점</div><span>${mode==='love'?'연애':'사람'} 궁합 (유형 기준)</span><small>상대의 생일은 비공개라 일간(유형)으로 계산했어요</small></div>
-    ${r.why.map(w=>`<div class="cpi"><span class="pts p">✓</span><div><p>${w}</p></div></div>`).join('')}
-    ${faceCard(c.day_stem,c.sex,'이런 사람이에요')}${celebTypeBox(c.day_stem,c.sex,`같은 ${typeName(c.day_stem,c.sex)} 유명인`)}
+  const sent=LIKED.has(key), toMe=!!(REAL&&REAL.likedMe.some(l=>l.from_id===c.id&&l.mode===mode));
+  const done=[sent||!!m, toMe||!!m, !!m], now=m?-1:!sent?0:!toMe?1:2;
+  const steps=[['💌','내가 보내기'],['💞','상대도 보내기'],['🎉','연락처 공개']];
+  const stepHTML=`<div class="mstep">${steps.map((x,k)=>`<div class="${done[k]?'done':''}${k===now?' now':''}"><i>${x[0]}</i><span>${x[1]}</span></div>`).join('<em></em>')}</div>`;
+  let cta;
+  if(m) cta=`<div class="matched"><b>🎉 매칭 성사!</b><p>${m.contact?contactHTML(m.contact):'상대가 연락처를 남기지 않았어요.'}</p><small>먼저 가볍게 인사해보세요 · 사주 이야기로 시작하면 편해요</small></div>`;
+  else if(toMe&&!sent) cta=`<p class="mnote hot">💌 이 사람이 <b>나에게 먼저</b> 보냈어요! 나도 보내면 바로 연락처가 열려요</p><button class="btn red" id="likeReal">나도 보내기 · 바로 매칭 💞</button>`;
+  else if(c.pool) cta=`<p class="mnote">🔒 아직 카드를 열지 않은 분이에요.<br>이분이 카드를 열면 매칭을 보낼 수 있어요.</p>`;
+  else if(sent) cta=`<p class="mnote">보냈어요! 상대도 보내면 바로 연락처가 열려요.</p><button class="btn red" disabled>보냈어요 ✓</button>`;
+  else cta=`<button class="btn red" id="likeReal">매칭 보내기 💌</button>`;
+  openSheet(`<div class="rs-top"><div class="avatar e${GE[c.day_stem]}">${faceSVG(c.day_stem,c.sex,72)}</div>
+      <div class="rs-id"><h3>${c.nickname||'익명'}${c.pool?' <em class="mtag pool">비공개</em>':''}</h3>
+        <div class="pmeta">${c.age}세${c.region?' · '+c.region:''}${c.job?' · '+c.job:''}</div>
+        <div class="ptype"><span class="tbadge t${GE[c.day_stem]}">${typeName(c.day_stem,c.sex)}</span>${SHORT[GAN[c.day_stem]]}</div>
+        ${c.insta?instaHTML(c.insta):''}</div>
+      <div class="rs-score"><b>${r.score}</b><small>${mode==='love'?'연애':'사람'} 궁합</small></div></div>
+    ${c.intro?`<div class="quote">${c.intro}</div>`:''}
+    <div class="rs-why">${r.why.slice(0,3).map(w=>`<p><span>✓</span>${w}</p>`).join('')}<small>상대 생일은 비공개라 사주 유형(일간)으로 계산했어요</small></div>
+    ${c.pool?'':stepHTML}${cta}
+    <details class="rs-more"><summary>${typeName(c.day_stem,c.sex)}은 어떤 사람? <span>▾</span></summary>${faceCard(c.day_stem,c.sex,'이런 사람이에요')}${celebTypeBox(c.day_stem,c.sex,`같은 ${typeName(c.day_stem,c.sex)} 유명인`)}</details>
     <div class="small-links"><button id="blockReal">이 사람 차단하기</button></div>`);
   const lb=$('#likeReal'); if(lb) lb.onclick=()=>sendMatch(C,c,mode,lb);
   $('#blockReal').onclick=async()=>{ if(!confirm('이 사람을 차단할까요? 서로 목록에서 보이지 않아요.'))return; await sb.from('blocks').insert({blocked:c.id}); closeSheet(); toast('차단했어요'); renderReal(C); renderTodayPicks(C); };
@@ -10449,18 +10489,28 @@ async function renderInbox(C){
   const fresh=keys.filter(k=>!seen.includes(k));
   if(currentTab()==='profile'){ try{localStorage.setItem('yeodeol_seen',JSON.stringify(keys));}catch(e){} badge(0); }
   else { badge(fresh.length); if(fresh.length&&!window._newToast){ window._newToast=1; toast(`💌 새 매칭 소식 ${fresh.length}건 · 프로필 탭에서 확인하세요`); } }
-  const top=`<div class="hub"><div><em>${got.length}</em><small>받은 매칭</small></div><div><em>${MATCHES.length}</em><small>매칭 성사</small></div><div><em>${[...LIKED].length}</em><small>보낸 매칭</small></div></div>`;
+  const sentL=[...LIKED].map(k=>{const [id,mode]=k.split('|');return {id,mode,c:byId[id]};}).filter(x=>!isMatched(x.id,x.mode));
+  const top=`<div class="hub"><button data-hub="got"><em>${got.length}</em><small>받은 매칭</small></button><button data-hub="match"><em>${MATCHES.length}</em><small>매칭 성사</small></button><button data-hub="sent"><em>${sentL.length}</em><small>보낸 매칭</small></button></div>`;
+  const st=sentL.map(x=>x.c?`<div class="inb"><button class="inb-main" data-open="${x.id}|${x.mode}"><span class="avatar e${GE[x.c.day_stem]}">${faceSVG(x.c.day_stem,x.c.sex,48)}</span><div><b>${x.c.nickname||'익명'}</b> <small>${x.mode==='love'?'연애':'친구·동료'} · ${typeName(x.c.day_stem,x.c.sex)}</small><p>💌 보냄 · 상대 답을 기다리는 중</p></div></button></div>`
+    :`<div class="inb"><div class="inb-main"><span class="avatar"></span><div><b>알 수 없음</b><p>카드를 닫은 사람이에요</p></div></div></div>`).join('');
   const mt=MATCHES.map(m=>`<div class="inb hot"><span class="avatar e${GE[m.day_stem]}">${faceSVG(m.day_stem,m.sex,48)}</span><div><b>${m.nickname||'익명'}</b> <small>${m.mode==='love'?'연애':'친구·동료'} · 🎉 매칭 성사</small><p>${m.contact?`연락처 <b>${contactHTML(m.contact)}</b>`:'연락처 없음'}</p></div></div>`).join('');
   const gt=got.map(l=>{const c=byId[l.from_id];return `<div class="inb"><button class="inb-main" data-open="${c.id}|${l.mode}"><span class="avatar e${GE[c.day_stem]}">${faceSVG(c.day_stem,c.sex,48)}</span><div><b>${c.nickname||'익명'}</b> <small>${l.mode==='love'?'연애':'친구·동료'} · ${typeName(c.day_stem,c.sex)}</small><p>나에게 매칭을 보냈어요</p></div></button><button class="sendbtn" data-send="${c.id}|${l.mode}">나도 보내기</button></div>`;}).join('');
-  box.innerHTML=top+(mt?`<div class="sub-title">매칭 성사 🎉</div>${mt}`:'')+(gt?`<div class="sub-title">받은 매칭 💌</div>${gt}`:'')+((!mt&&!gt)?await growHTML(C,'아직 받은 매칭이 없어요'):'');
-  bindRows(C,'#inbox'); bindShare();
+  const empty={got:'아직 받은 매칭이 없어요',match:'아직 성사된 매칭이 없어요',sent:'아직 보낸 매칭이 없어요 · 매칭 탭에서 보내보세요'};
+  const body={got:gt,match:mt,sent:st};
+  let cur=window._hub||(mt?'match':gt?'got':st?'sent':'got');
+  const paint=async()=>{ window._hub=cur; $$('#inbox .hub button').forEach(b=>b.classList.toggle('on',b.dataset.hub===cur));
+    $('#hubBody').innerHTML=body[cur]||(cur==='got'&&!mt&&!st?await growHTML(C,empty.got):`<p class="muted" style="text-align:center;padding:14px 0">${empty[cur]}</p>`);
+    bindRows(C,'#hubBody'); bindShare(); };
+  box.innerHTML=top+'<div id="hubBody"></div>';
+  $$('#inbox .hub button').forEach(b=>b.onclick=()=>{cur=b.dataset.hub;paint();});
+  await paint();
 }
 function openEdit(C){
   const p=C.p;
   openSheet(`<h3 style="font-family:var(--serif);font-weight:900;font-size:20px;margin-bottom:6px">내 카드 수정</h3><div id="ePrev">${myCard(C)}</div>${profileFields(p,'e')}
     <button class="go" id="eSave">저장하기</button><button class="btn line" id="eBirth">생일 정보 수정</button>`);
   const prev=()=>{const f=readFields('e');$('#ePrev').innerHTML=myCard(C,{...f,contact:''});};
-  ['eNm','eJob','eIg','eRg'].forEach(id=>$('#'+id).addEventListener('input',prev)); $('#eRg').addEventListener('change',prev);
+  ['eNm','eJob','eIg','eRg'].forEach(id=>$('#'+id).addEventListener('input',prev)); bindContactSync('e'); $('#eRg').addEventListener('change',prev);
   $('#eSave').onclick=()=>{const f=readFields('e');const err=p.matchOpen?fieldsOk(f):(f.contact===null?'연락 수단 형식을 확인해주세요':'');if(err){toast(err);return;}
     Object.assign(p,f);Store.save(p);closeSheet();refreshAll(C);toast('저장했어요');};
   $('#eBirth').onclick=()=>{closeSheet();showForm(p);};
@@ -10566,7 +10616,11 @@ const syncAll=()=>{$('#agreeAll').checked=$('#agree').checked&&$('#agreePool').c
 $('#agreeAll').onchange=e=>{$('#agree').checked=$('#agreePool').checked=e.target.checked;};
 $('#agree').addEventListener('change',syncAll); $('#agreePool').addEventListener('change',syncAll);
 $('#cancelEdit').onclick=()=>{if(CUR){$('#sajuForm').style.display='none';$('#sajuView').style.display='block';go('profile');}};
+const NAME_RE=/^([가-힣]{2,5}|[A-Za-z][A-Za-z .'-]{1,29})$/;
+const nameOk=n=>NAME_RE.test((n||'').trim());
+const NAME_ERR='이름은 실명으로 적어주세요 (한글 2~5자 또는 영문)';
 $('#go').onclick=()=>{
+  if(!nameOk($('#nm').value)){ toast(NAME_ERR); $('#nm').focus(); return; }
   const old=Store.load()||{};
   const p={...old,name:$('#nm').value.trim(),y:+$('#y').value,m:+$('#m').value,d:+$('#d').value,h:+$('#hh').value,mi:+$('#mm').value,
     lunar:document.querySelector('input[name=cal]:checked').value==='lunar',leap:$('#leap').checked,noTime:$('#noTime').checked,adj:$('#adj').checked,
