@@ -634,6 +634,12 @@
   .hub button{font:inherit;border:0;cursor:pointer}
   .hub button.on{background:var(--red)}
   .sendbtn.lock{background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+  .freebar{position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#E4DED2;color:#5B5446;font-size:11.5px;line-height:1.4;text-align:center;padding:5px 28px}
+  .freebar b{color:var(--navy)}.freebar button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:#8a826f;font-size:15px;cursor:pointer;padding:2px 6px}
+  .freebn{background:var(--navy);color:#F3E7CD;border-radius:8px;padding:11px 14px;margin-bottom:12px;font-size:13.5px;line-height:1.5;text-align:center}
+  .freebn b{color:#fff}.freebn small{display:block;font-size:11.5px;opacity:.8;margin-top:2px}
+  .emin{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.1fr);align-items:center;gap:4px}.emin>input{min-width:0;width:100%}.emin>span{color:var(--muted)}
+  .emin select{min-width:0;width:100%}.emin>input:last-child{grid-column:1/-1}
   .small-links{display:flex;justify-content:center;gap:16px;margin-top:6px;font-size:13px}
   .small-links button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}
 
@@ -699,6 +705,7 @@
 
 
 <div id="app">
+  <div class="freebar" id="freeBar" hidden>🎉 오픈 기념 <b>12/24까지 전부 무료</b> · 이후 일부 유료 전환 예정<button aria-label="닫기" onclick="this.parentElement.hidden=true;try{sessionStorage.setItem('freebar_x','1')}catch(e){}">×</button></div>
   <header class="topbar"><div class="brand">여덟 글자 <i>命理</i></div><span class="me-chip" id="meChip"></span></header>
   <main class="app-wrap">
     <div class="tab" id="t-basic"></div>
@@ -10082,7 +10089,7 @@ function watchNext(C){
 }
 function showTabTip(C,force){
   const opp=C.F?'M':'F', seen=(typeof visited==='function'?visited():[]);
-  const TIP={match:`나와 잘 맞는 ${typeName(C.hap,opp)} 보러 가기 💌`,reco:'오늘의 운세 · 궁합 계산기 ✦',basic:'사주 10가지 유형 도감 八',profile:'받은 매칭 확인하기'};
+  const TIP={match:`나와 잘 맞는 ${typeName(C.hap,opp)} 보러 가기 💌`,reco:'오늘의 운세 · 궁합 계산기 ✦',basic:'사주 10가지 유형 도감 八',profile:'받은 콕 확인하기'};
   const tab=force||['reco','basic','profile','match'].find(t=>!seen.includes(t)&&!(t==='match'&&_tipMatch))||'reco';
   const btn=document.querySelector(`.tabbar button[data-tab=${tab}]`); if(!btn) return;
   const old=document.getElementById('tabtip'); if(old) old.remove(); const co=document.getElementById('coach'); if(co) co.remove();
@@ -10132,7 +10139,7 @@ function nextHTML(C){
   const items=[
     ['reco','✦','추천',`오늘은 나에게 '${rel}'의 날`,'오늘의 운세 · 오늘의 추천 3명 · 궁합 계산기'],
     ['basic','八','기초','사주 10가지 유형 도감','다른 유형은 어떤 사람일까?'],
-    ['profile','◎','프로필','받은 매칭 확인하기','매칭 성사 · 내 카드 수정']];
+    ['profile','◎','프로필','받은 콕 확인하기','매칭 성사 · 내 카드 수정']];
   return `<div class="next">${items.map(([t,ic,tab,title,sub])=>`<button class="nx" data-go="${t}"><span class="nx-ic">${ic}</span><span class="nx-tx"><small>${tab} 탭</small><b>${title}</b><em>${sub}</em></span><span class="nx-ar">→</span></button>`).join('')}</div>`;
 }
 /* ================= 탭 ③ 매칭 ================= */
@@ -10178,7 +10185,22 @@ function profileFields(p,pre){
     <div class="frow"><label for="${pre}Job">직업<small>필수</small></label><input type="text" id="${pre}Job" maxlength="20" value="${p.job||''}" placeholder="예) 광고 기획, 개발자"></div>
     <div class="frow"><label for="${pre}Ig">인스타<small>선택</small></label><input type="text" id="${pre}Ig" maxlength="31" value="${cdisp(p.insta)}" placeholder="아이디 · 카드에 명함처럼 보여요"></div>
     <div class="frow"><label for="${pre}Ct">연락처<small>필수</small></label><div class="ctin"><select id="${pre}Ck"><option value="insta"${k==='insta'?' selected':''}>인스타 DM</option><option value="kakao"${k==='kakao'?' selected':''}>카톡 ID</option><option value="open"${k==='open'?' selected':''}>오픈채팅</option></select><input type="text" id="${pre}Ct" maxlength="100" value="${cdisp(p.contact)}" placeholder="매칭되면 공개돼요"></div></div>
-  </div><p class="cdet" style="margin:2px 0 0 0">인스타는 카드에 명함처럼 보여요. 인스타를 쓰면 연락처도 자동으로 인스타 DM이 돼요. <b>연락처는 서로 매칭된 사람에게만</b> 공개돼요.</p>`;
+    <div class="frow"><label for="${pre}Em">알림 메일<small>선택</small></label>${emailFieldHTML(pre,p.notifyEmail||'')}</div>
+    <label class="chk pubchk"><input type="checkbox" id="${pre}EmOk" ${p.notifyOk!==false?'checked':''}> <span>콕·매칭 알림을 메일로 받을게요<small style="display:block">카카오톡 알림도 열심히 만드는 중이에요 🐣</small></span></label>
+  </div><p class="cdet" style="margin:2px 0 0 0">알림 메일은 나만 보이고 다른 사람에게 공개되지 않아요. 인스타는 카드에 명함처럼 보여요. 인스타를 쓰면 연락처도 자동으로 인스타 DM이 돼요. <b>연락처는 서로 매칭된 사람에게만</b> 공개돼요.</p>`;
+}
+const EM_DOMS=['naver.com','gmail.com','kakao.com','daum.net','hanmail.net','nate.com'];
+function emailFieldHTML(pre,v){
+  const [id,dom]=v.includes('@')?v.split('@'):[v,''];
+  const known=!dom||EM_DOMS.includes(dom);
+  return `<div class="emin"><input type="text" id="${pre}EmId" maxlength="40" value="${id}" placeholder="아이디" autocapitalize="off" autocomplete="off"><span>@</span>
+    <select id="${pre}EmSel">${EM_DOMS.map(d=>`<option value="${d}"${(dom||'naver.com')===d?' selected':''}>${d}</option>`).join('')}<option value="_"${known?'':' selected'}>직접 입력</option></select>
+    <input type="text" id="${pre}EmDom" maxlength="40" value="${known?'':dom}" placeholder="도메인 입력" style="${known?'display:none':''}" autocapitalize="off"></div>`;
+}
+function readEmail(pre){
+  const id=($('#'+pre+'EmId').value||'').trim().replace(/@.*$/,''); if(!id) return '';
+  const sel=$('#'+pre+'EmSel').value, dom=sel==='_'?($('#'+pre+'EmDom').value||'').trim().replace(/^@/,''):sel;
+  const v=id+'@'+dom; return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?v:null;
 }
 const CT_PH={insta:'인스타 아이디',kakao:'카톡 아이디',open:'open.kakao.com/… 링크'};
 function bindContactSync(pre){
@@ -10187,15 +10209,22 @@ function bindContactSync(pre){
   ig.addEventListener('input',()=>{ if(ck.value==='insta'||!ct.value.trim()){ ck.value='insta'; ct.value=ig.value.trim().replace(/^@/,''); ph(); } });
   ck.addEventListener('change',()=>{ ct.value=(ck.value==='insta'&&ig.value.trim())?ig.value.trim().replace(/^@/,''):''; ph(); ct.focus(); });
   ph();
+  const sel=$('#'+pre+'EmSel'), dom=$('#'+pre+'EmDom'), eid=$('#'+pre+'EmId');
+  if(sel){ sel.onchange=()=>{ dom.style.display=sel.value==='_'?'':'none'; if(sel.value==='_') dom.focus(); };
+    eid.addEventListener('input',()=>{ const v=eid.value; if(v.includes('@')){ const [a,b]=v.split('@'); eid.value=a; if(b){ if(EM_DOMS.includes(b)){sel.value=b;dom.style.display='none';} else {sel.value='_';dom.style.display='';dom.value=b;} } } });
+    if(!eid.value&&USER&&USER.email&&!USER.is_anonymous){ eid.parentElement.outerHTML=emailFieldHTML(pre,USER.email); bindEmailOnly(pre); } }
 }
+function bindEmailOnly(pre){ const sel=$('#'+pre+'EmSel'), dom=$('#'+pre+'EmDom'); if(sel) sel.onchange=()=>{ dom.style.display=sel.value==='_'?'':'none'; }; }
 function readFields(pre){
   const ig=$('#'+pre+'Ig').value.trim().replace(/^@/,''), kind=$('#'+pre+'Ck').value;
   let raw=$('#'+pre+'Ct').value; if(!raw.trim()&&kind==='insta') raw=ig;
-  return {name:$('#'+pre+'Nm').value.trim(),region:$('#'+pre+'Rg').value.trim(),job:$('#'+pre+'Job').value.trim(),
+  return {notifyEmail:readEmail(pre),notifyOk:!!$('#'+pre+'EmOk').checked,
+    name:$('#'+pre+'Nm').value.trim(),region:$('#'+pre+'Rg').value.trim(),job:$('#'+pre+'Job').value.trim(),
     insta:ig?(/^[A-Za-z0-9._]{2,30}$/.test(ig)?ig:null):'',contact:normContactK(kind,raw)};
 }
 function fieldsOk(f){ if(!nameOk(f.name)) return NAME_ERR; if(!f.region) return '지역을 넣어주세요'; if(!f.job) return '직업을 넣어주세요';
   if(f.insta===null) return '인스타 아이디를 확인해주세요 (영문·숫자·._)';
+  if(f.notifyEmail===null) return '알림 메일 주소를 확인해주세요';
   if(f.contact===null) return '연락처 형식을 확인해주세요 (아이디 또는 open.kakao.com 링크)'; if(!f.contact) return '매칭되면 공개할 연락처를 넣어주세요'; return ''; }
 
 function renderMatch(C){
@@ -10216,14 +10245,14 @@ function renderMatch(C){
         <label class="chk agree"><input type="checkbox" id="agreeMatch"> <span><b>[선택]</b> 매칭 공개에 동의해요 — 위 카드가 다른 이용자에게 보여요</span></label>
         <label class="chk agree"><input type="checkbox" id="agreeAge"> <span><b>[필수]</b> 만 19세 이상이에요</span></label>
       </div>
-      ${isKakao()?`<button class="go" id="openMatch">내 카드 공개하고 매칭 보기</button>`:`${KAKAO_BTN('openMatch',love?`카카오로 ${typeName(best,opp)} 알림 받기`:'카카오로 인연 알림 받기')}${GOOGLE_BTN('openMatchG',love?`Google로 ${typeName(best,opp)} 알림 받기`:'Google로 인연 알림 받기')}
-      <p class="kakao-note">나와 잘 맞는 <b>${love?typeName(best,opp):'사람'}</b>이 새로 나타나거나<br>나에게 매칭을 보내면 바로 알려드려요 💌<br><span style="font-size:11.5px">로그인 정보는 다른 사람에게 보이지 않아요</span></p>`}
+      ${isKakao()?`<button class="go" id="openMatch">내 카드 공개하고 매칭 보기</button>`:`${KAKAO_BTN('openMatch','카카오로 시작하기')}${GOOGLE_BTN('openMatchG','Google로 시작하기')}
+      <p class="kakao-note">버튼 하나로 <b>카드 저장 · 로그인 · 매칭 시작</b>까지 한 번에 돼요<br><span style="font-size:11.5px">로그인 정보는 다른 사람에게 보이지 않아요</span></p>`}
       <p class="hint">공개하지 않아도 사주 풀이와 궁합 계산기는 그대로 쓸 수 있어요.</p>`}</section>`;
   }else{
     body=`<section class="frame">${introLine}
       <div class="mycontact" style="margin-top:12px"><div class="mc-row"><span>💌 매칭되면 공개</span><b id="mcVal">${C.p.contact?contactHTML(C.p.contact):'아직 없어요'}</b><button class="linkbtn" id="mcEdit">수정</button></div></div>
       <div class="sub-title" style="margin-top:16px">${love?'나와 잘 맞는 사람':'나를 채워주는 사람'}</div>
-      <p class="cdet" style="margin:0 0 8px 0">궁합 높은 순서 · 서로 매칭을 보내면 연락처가 열려요</p>
+      <p class="cdet" style="margin:0 0 8px 0">궁합 높은 순서 · 서로 콕 하면 연락처가 열려요</p>
       <div id="realList"></div></section>`;
   }
   $('#t-match').innerHTML=head+body;
@@ -10302,7 +10331,7 @@ function rowHTML(C,c,mode,score,why,tag){
       <span class="mrow-tx"><span class="mrow-n"><b>${c.nickname||'익명'}</b>${tag?`<em class="mtag ${mode}">${tag}</em>`:c.pool?`<em class="mtag pool">비공개</em>`:''}</span><small>${c.age}세${c.region?' · '+c.region:''}${c.job?' · '+c.job:''}${c.insta?' · 📷 '+cdisp(c.insta):''}</small>
       <span class="ptype"><span class="tbadge t${GE[c.day_stem]}">${typeName(c.day_stem,c.sex)}</span>${why?why.split(' — ')[0]:SHORT[GAN[c.day_stem]]}</span></span></button>
     <div class="mrow-side"><b>${score}</b>
-      ${matched?`<button class="sendbtn done" data-open="${c.id}|${mode}">연락처 보기</button>`:sent?`<button class="sendbtn sent" disabled>보냄 ✓</button>`:c.pool?`<button class="sendbtn lock" disabled>🔒 공개 전</button>`:`<button class="sendbtn" data-send="${c.id}|${mode}">매칭 보내기</button>`}</div></div>`;
+      ${matched?`<button class="sendbtn done" data-open="${c.id}|${mode}">연락처 보기</button>`:sent?`<button class="sendbtn sent" disabled>콕 ✓</button>`:c.pool?`<button class="sendbtn lock" disabled>🔒 공개 전</button>`:`<button class="sendbtn" data-send="${c.id}|${mode}">콕 찌르기</button>`}</div></div>`;
 }
 function bindRows(C,root){
   $$(root+' [data-open]').forEach(b=>b.onclick=()=>{const [id,mode]=b.dataset.open.split('|');const c=REAL&&REAL.cards.find(x=>x.id===id);if(c)openReal(C,c,mode);});
@@ -10310,12 +10339,12 @@ function bindRows(C,root){
 }
 async function sendMatch(C,c,mode,btn){
   if(c&&c.pool){ toast('아직 카드를 열지 않은 분이에요'); return; }
-  if(!isKakao()){ toast('매칭은 카카오로 시작한 뒤에 보낼 수 있어요'); go('match'); return; }
-  if(btn){btn.disabled=true;btn.textContent='보내는 중…';}
+  if(!isKakao()){ toast('콕은 로그인한 뒤에 찌를 수 있어요'); go('match'); return; }
+  if(btn){btn.disabled=true;btn.textContent='콕 찌르는 중…';}
   const {error}=await sb.from('likes').insert({to_id:c.id,mode});
-  if(error&&!/duplicate/i.test(error.message)){ if(btn){btn.disabled=false;btn.textContent='매칭 보내기';} toast('보내지 못했어요: '+error.message); return; }
+  if(error&&!/duplicate/i.test(error.message)){ if(btn){btn.disabled=false;btn.textContent='콕 찌르기';} toast('보내지 못했어요: '+error.message); return; }
   LIKED.add(c.id+'|'+mode); await loadReal(C);
-  if(isMatched(c.id,mode)){ toast('🎉 매칭 성사!'); openReal(C,c,mode); } else toast('매칭을 보냈어요. 상대도 보내면 연락처가 열려요!');
+  if(isMatched(c.id,mode)){ toast('🎉 매칭 성사!'); openReal(C,c,mode); } else toast('콕 찔렀어요 👉 상대도 콕 하면 연락처가 열려요!');
   renderReal(C); renderTodayPicks(C); renderInbox(C);
 }
 async function renderReal(C){
@@ -10339,14 +10368,14 @@ function openReal(C,c,mode){
   const r=lightCompat(C,c.day_stem,mode), key=c.id+'|'+mode, m=MATCHES.find(x=>x.id===c.id&&x.mode===mode);
   const sent=LIKED.has(key), toMe=!!(REAL&&REAL.likedMe.some(l=>l.from_id===c.id&&l.mode===mode));
   const done=[sent||!!m, toMe||!!m, !!m], now=m?-1:!sent?0:!toMe?1:2;
-  const steps=[['💌','내가 보내기'],['💞','상대도 보내기'],['🎉','연락처 공개']];
+  const steps=[['👉','내가 콕'],['💞','상대도 콕'],['🎉','연락처 공개']];
   const stepHTML=`<div class="mstep">${steps.map((x,k)=>`<div class="${done[k]?'done':''}${k===now?' now':''}"><i>${x[0]}</i><span>${x[1]}</span></div>`).join('<em></em>')}</div>`;
   let cta;
   if(m) cta=`<div class="matched"><b>🎉 매칭 성사!</b><p>${m.contact?contactHTML(m.contact):'상대가 연락처를 남기지 않았어요.'}</p><small>먼저 가볍게 인사해보세요 · 사주 이야기로 시작하면 편해요</small></div>`;
-  else if(toMe&&!sent) cta=`<p class="mnote hot">💌 이 사람이 <b>나에게 먼저</b> 보냈어요! 나도 보내면 바로 연락처가 열려요</p><button class="btn red" id="likeReal">나도 보내기 · 바로 매칭 💞</button>`;
+  else if(toMe&&!sent) cta=`<p class="mnote hot">👉 이 사람이 <b>나를 먼저</b> 콕 찔렀어요! 나도 콕 하면 바로 연락처가 열려요</p><button class="btn red" id="likeReal">나도 콕 · 바로 매칭 💞</button>`;
   else if(c.pool) cta=`<p class="mnote">🔒 아직 카드를 열지 않은 분이에요.<br>이분이 카드를 열면 매칭을 보낼 수 있어요.</p>`;
-  else if(sent) cta=`<p class="mnote">보냈어요! 상대도 보내면 바로 연락처가 열려요.</p><button class="btn red" disabled>보냈어요 ✓</button>`;
-  else cta=`<button class="btn red" id="likeReal">매칭 보내기 💌</button>`;
+  else if(sent) cta=`<p class="mnote">콕 찔렀어요! 상대도 콕 하면 바로 연락처가 열려요.</p><button class="btn red" disabled>콕 ✓</button>`;
+  else cta=`<button class="btn red" id="likeReal">콕 찌르기 👉</button>`;
   openSheet(`<div class="rs-top"><div class="avatar e${GE[c.day_stem]}">${faceSVG(c.day_stem,c.sex,72)}</div>
       <div class="rs-id"><h3>${c.nickname||'익명'}${c.pool?' <em class="mtag pool">비공개</em>':''}</h3>
         <div class="pmeta">${c.age}세${c.region?' · '+c.region:''}${c.job?' · '+c.job:''}</div>
@@ -10480,7 +10509,7 @@ function renderReco(C){
 async function renderInbox(C){
   const box=document.getElementById('inbox'); if(!box) return;
   const badge=n=>{const b=document.querySelector('.tabbar button[data-tab=profile]');if(!b)return;let s=b.querySelector('.cnt');if(!s){s=document.createElement('span');s.className='cnt';b.appendChild(s);}s.textContent=n;s.style.display=n?'':'none';};
-  if(!sb||!USER){ box.innerHTML=await growHTML(C,'아직 받은 매칭이 없어요'); bindShare(); return; }
+  if(!sb||!USER){ box.innerHTML=await growHTML(C,'아직 받은 콕이 없어요'); bindShare(); return; }
   const R=REAL||await loadReal(C); if(!R||R.error){ box.innerHTML='<p class="muted" style="text-align:center">불러오지 못했어요.</p>'; return; }
   const byId=Object.fromEntries(R.cards.map(c=>[c.id,c]));
   const got=R.likedMe.filter(l=>!isMatched(l.from_id,l.mode)&&byId[l.from_id]);
@@ -10488,14 +10517,14 @@ async function renderInbox(C){
   let seen=[];try{seen=JSON.parse(localStorage.getItem('yeodeol_seen')||'[]');}catch(e){}
   const fresh=keys.filter(k=>!seen.includes(k));
   if(currentTab()==='profile'){ try{localStorage.setItem('yeodeol_seen',JSON.stringify(keys));}catch(e){} badge(0); }
-  else { badge(fresh.length); if(fresh.length&&!window._newToast){ window._newToast=1; toast(`💌 새 매칭 소식 ${fresh.length}건 · 프로필 탭에서 확인하세요`); } }
+  else { badge(fresh.length); if(fresh.length&&!window._newToast){ window._newToast=1; toast(`💌 새 콕 소식 ${fresh.length}건 · 프로필 탭에서 확인하세요`); } }
   const sentL=[...LIKED].map(k=>{const [id,mode]=k.split('|');return {id,mode,c:byId[id]};}).filter(x=>!isMatched(x.id,x.mode));
-  const top=`<div class="hub"><button data-hub="got"><em>${got.length}</em><small>받은 매칭</small></button><button data-hub="match"><em>${MATCHES.length}</em><small>매칭 성사</small></button><button data-hub="sent"><em>${sentL.length}</em><small>보낸 매칭</small></button></div>`;
-  const st=sentL.map(x=>x.c?`<div class="inb"><button class="inb-main" data-open="${x.id}|${x.mode}"><span class="avatar e${GE[x.c.day_stem]}">${faceSVG(x.c.day_stem,x.c.sex,48)}</span><div><b>${x.c.nickname||'익명'}</b> <small>${x.mode==='love'?'연애':'친구·동료'} · ${typeName(x.c.day_stem,x.c.sex)}</small><p>💌 보냄 · 상대 답을 기다리는 중</p></div></button></div>`
+  const top=`<div class="hub"><button data-hub="got"><em>${got.length}</em><small>받은 콕</small></button><button data-hub="match"><em>${MATCHES.length}</em><small>매칭 성사</small></button><button data-hub="sent"><em>${sentL.length}</em><small>보낸 콕</small></button></div>`;
+  const st=sentL.map(x=>x.c?`<div class="inb"><button class="inb-main" data-open="${x.id}|${x.mode}"><span class="avatar e${GE[x.c.day_stem]}">${faceSVG(x.c.day_stem,x.c.sex,48)}</span><div><b>${x.c.nickname||'익명'}</b> <small>${x.mode==='love'?'연애':'친구·동료'} · ${typeName(x.c.day_stem,x.c.sex)}</small><p>👉 콕 찌름 · 상대 답을 기다리는 중</p></div></button></div>`
     :`<div class="inb"><div class="inb-main"><span class="avatar"></span><div><b>알 수 없음</b><p>카드를 닫은 사람이에요</p></div></div></div>`).join('');
   const mt=MATCHES.map(m=>`<div class="inb hot"><span class="avatar e${GE[m.day_stem]}">${faceSVG(m.day_stem,m.sex,48)}</span><div><b>${m.nickname||'익명'}</b> <small>${m.mode==='love'?'연애':'친구·동료'} · 🎉 매칭 성사</small><p>${m.contact?`연락처 <b>${contactHTML(m.contact)}</b>`:'연락처 없음'}</p></div></div>`).join('');
-  const gt=got.map(l=>{const c=byId[l.from_id];return `<div class="inb"><button class="inb-main" data-open="${c.id}|${l.mode}"><span class="avatar e${GE[c.day_stem]}">${faceSVG(c.day_stem,c.sex,48)}</span><div><b>${c.nickname||'익명'}</b> <small>${l.mode==='love'?'연애':'친구·동료'} · ${typeName(c.day_stem,c.sex)}</small><p>나에게 매칭을 보냈어요</p></div></button><button class="sendbtn" data-send="${c.id}|${l.mode}">나도 보내기</button></div>`;}).join('');
-  const empty={got:'아직 받은 매칭이 없어요',match:'아직 성사된 매칭이 없어요',sent:'아직 보낸 매칭이 없어요 · 매칭 탭에서 보내보세요'};
+  const gt=got.map(l=>{const c=byId[l.from_id];return `<div class="inb"><button class="inb-main" data-open="${c.id}|${l.mode}"><span class="avatar e${GE[c.day_stem]}">${faceSVG(c.day_stem,c.sex,48)}</span><div><b>${c.nickname||'익명'}</b> <small>${l.mode==='love'?'연애':'친구·동료'} · ${typeName(c.day_stem,c.sex)}</small><p>👉 나를 콕 찔렀어요</p></div></button><button class="sendbtn" data-send="${c.id}|${l.mode}">나도 콕</button></div>`;}).join('');
+  const empty={got:'아직 받은 콕이 없어요',match:'아직 성사된 매칭이 없어요',sent:'아직 찌른 사람이 없어요 · 매칭 탭에서 콕 찔러보세요'};
   const body={got:gt,match:mt,sent:st};
   let cur=window._hub||(mt?'match':gt?'got':st?'sent':'got');
   const paint=async()=>{ window._hub=cur; $$('#inbox .hub button').forEach(b=>b.classList.toggle('on',b.dataset.hub===cur));
@@ -10517,7 +10546,7 @@ function openEdit(C){
 }
 function renderProfile(C){
   const p=C.p;
-  $('#t-profile').innerHTML=sec('매칭 소식','받은 매칭 · 매칭 성사','',`<div id="inbox"><p class="muted" style="text-align:center">불러오는 중…</p></div>`)+
+  $('#t-profile').innerHTML=sec('매칭 소식','받은 콕 · 매칭 성사','',`<div id="inbox"><p class="muted" style="text-align:center">불러오는 중…</p></div>`)+
     sec('내 프로필','내 카드','다른 사람에게는 이렇게 보여요 · 생일은 공개되지 않아요',`${myCard(C)}
       <p class="cdet" style="margin:6px 0 0 0">${p.y}.${p.m}.${p.d} ${p.lunar?'음력':'양력'}${p.noTime?' · 시간 모름':` · ${String(p.h).padStart(2,'0')}:${String(p.mi).padStart(2,'0')}`} · ${p.sex==='F'?'여':'남'} · 매칭 시 공개 ${p.contact?contactHTML(p.contact):'없음'}</p>
       <div class="toggle"><span>매칭에 내 카드 공개</span><label class="switch"><input type="checkbox" id="pOpen" ${openNow(C)?'checked':''}><span></span></label></div>
@@ -10538,7 +10567,7 @@ function renderProfile(C){
 
 const POLICY=`<div class="policy"><h3>개인정보처리방침 (초안)</h3>
 <p class="muted">서비스 정식 오픈 전 전문가 검토가 필요한 초안이에요.</p>
-<h4>1. 수집하는 정보</h4><p>필수: 성별, 생년월일, 양력/음력 · 선택: 이름(또는 닉네임), 태어난 시간, 지역, 직업, 자기소개 · 매칭 이용 시: 직업, 지역, 연락 수단, 소셜 로그인 정보(카카오 또는 Google 회원 식별값, 이름·닉네임)</p>
+<h4>1. 수집하는 정보</h4><p>필수: 성별, 생년월일, 양력/음력 · 선택: 이름(또는 닉네임), 태어난 시간, 지역, 직업, 자기소개 · 매칭 이용 시: 직업, 지역, 연락 수단, 소셜 로그인 정보(카카오 또는 Google 회원 식별값, 이름·닉네임, 이메일), 알림 받을 메일(선택 · 콕·매칭 알림 발송에만 쓰고 다른 이용자에게 공개하지 않아요)</p>
 <h4>2. 이용 목적</h4><p>필수: 사주 풀이 결과 저장과 다시 보기, 궁합 결과 제공, 서비스 개선을 위한 통계<br>선택(따로 동의한 경우만): 매칭 후보 등록과 매칭 추천, 다른 회원과의 매칭. 동의하지 않은 분의 정보는 매칭에 쓰이지 않고 앱에 노출되지 않아요.</p>
 <h4>3. 저장 위치와 보호</h4><p>정보는 Supabase(데이터 저장 서비스) 서버에 저장돼요. 로그인하지 않아도 기기마다 비회원 기록이 만들어지고, 보안 규칙으로 본인만 볼 수 있어요. 매칭을 시작하면 카카오 또는 Google 로그인으로 본인 계정에 연결되고, 로그인 정보는 본인 확인에만 쓰여 다른 이용자에게 공개되지 않아요.</p>
 <h4>4. 다른 이용자에게 공개되는 정보</h4><p>매칭 후보 등록에 동의한 경우, 이름 일부(예: 이*빈)·나이·사주 유형·궁합 점수가 로그인한 다른 회원에게 보여요(만 19세 이상). 직업·지역·연락처·생년월일은 공개되지 않으며, 프로필에서 언제든 해제할 수 있어요. 매칭 공개에 따로 동의한 경우에만 닉네임, 나이, 사주 유형, 지역, 직업, 자기소개가 공개돼요. 연락 수단은 서로 관심을 보내 매칭이 성사된 상대에게만 보여요. 생년월일과 태어난 시간은 공개되지 않아요.</p>
@@ -10654,12 +10683,12 @@ function toRow(p){
     birth_h:p.noTime?null:p.h,birth_mi:p.noTime?null:p.mi,no_time:!!p.noTime,lunar:!!p.lunar,leap:!!p.leap,adj:p.adj!==false,
     day_stem:ds,region:p.region||null,job:p.job||null,intro:p.intro||null,match_open:!!p.matchOpen&&isKakao(),
     consent_privacy_at:(p.consent&&p.consent.privacy)||new Date().toISOString(),consent_match_at:(p.consent&&p.consent.match)||null,adult:!!(p.consent&&p.consent.adult),
-    match_pool:!!(p.matchPool&&p.consent&&p.consent.pool),consent_pool_at:(p.matchPool&&p.consent&&p.consent.pool)||null,contact:p.contact||null,insta:p.insta||null};
+    match_pool:!!(p.matchPool&&p.consent&&p.consent.pool),consent_pool_at:(p.matchPool&&p.consent&&p.consent.pool)||null,contact:p.contact||null,insta:p.insta||null,notify_email:p.notifyEmail||null,notify_ok:p.notifyOk!==false};
 }
 function fromRow(r){
   return {name:r.nickname==='익명'?'':r.nickname,sex:r.sex,y:r.birth_y,m:r.birth_m,d:r.birth_d,h:r.birth_h??12,mi:r.birth_mi??0,noTime:r.no_time,
     lunar:r.lunar,leap:r.leap,adj:r.adj,region:r.region||'',job:r.job||'',intro:r.intro||'',matchOpen:r.match_open,
-    matchPool:!!r.match_pool,contact:r.contact||'',insta:r.insta||'',consent:{privacy:r.consent_privacy_at,match:r.consent_match_at,adult:r.adult,pool:r.consent_pool_at}};
+    matchPool:!!r.match_pool,contact:r.contact||'',insta:r.insta||'',notifyEmail:r.notify_email||'',notifyOk:r.notify_ok!==false,consent:{privacy:r.consent_privacy_at,match:r.consent_match_at,adult:r.adult,pool:r.consent_pool_at}};
 }
 const personRow=s=>({nickname:(s.name||'').slice(0,20)||null,sex:s.sex,birth_y:s.y,birth_m:s.m,birth_d:s.d,birth_h:s.noTime?null:s.h,birth_mi:s.noTime?null:s.mi,no_time:!!s.noTime,lunar:!!s.lunar});
 const personFrom=r=>({sid:r.id,name:r.nickname||'',sex:r.sex,y:r.birth_y,m:r.birth_m,d:r.birth_d,h:r.birth_h??12,mi:r.birth_mi??0,noTime:r.no_time,lunar:r.lunar,leap:false,adj:true});
@@ -10741,10 +10770,12 @@ async function afterLogin(){
     let pend=null; try{pend=localStorage.getItem('yeodeol_pending_open');}catch(e){}
     if(pend&&!isKakao()){ try{localStorage.removeItem('yeodeol_pending_open');}catch(e){} pend=null; }
     if(isKakao()&&location.hash.includes('access_token')) history.replaceState(null,'',location.pathname+location.search);
+    if(CUR&&isKakao()&&!CUR.p.notifyEmail&&USER.email){ CUR.p.notifyEmail=USER.email; Store.save(CUR.p); }
     if(CUR){ if(pend&&!CUR.p.matchOpen){ finishOpen(CUR); go('match'); } else refreshAll(CUR); }
     else renderAuthOnly(); let tried=null; try{tried=localStorage.getItem('yeodeol_kakao_try');localStorage.removeItem('yeodeol_kakao_try');}catch(e){} if(tried&&isKakao()&&!pend) toast(`${kakaoName()}님, ${provName()}로 연결됐어요`);
   } finally { _afterBusy=false; }
 }
+(()=>{ const b=document.getElementById('freeBar'); let x=null; try{x=sessionStorage.getItem('freebar_x');}catch(e){} if(b&&!x&&Date.now()<new Date('2026-12-25T00:00:00+09:00').getTime()) b.hidden=false; })();
 const KAKAO_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12 3C6.48 3 2 6.54 2 10.9c0 2.82 1.87 5.3 4.69 6.69l-1 3.66c-.09.33.29.6.58.41l4.37-2.9c.45.05.9.08 1.36.08 5.52 0 10-3.54 10-7.94S17.52 3 12 3z"/></svg>';
 const KAKAO_BTN=(id,label)=>`<button class="kakao" id="${id}">${KAKAO_SVG}<span>${label}</span></button>`;
 const GOOGLE_SVG='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.7 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-16.6z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.2-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
