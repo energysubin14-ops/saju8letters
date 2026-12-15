@@ -10639,6 +10639,7 @@ const POLICY=`<div class="policy"><h3>개인정보처리방침 (초안)</h3>
 <h4>6. 만 14세 미만</h4><p>만 14세 미만 이용자의 정보는 서버에 저장하지 않고 이용자의 기기에만 저장해요.</p>
 <h4>7. 동의 거부와 철회</h4><p>동의를 거부할 수 있고, 필수 항목 거부 시 서비스 이용이 어려워요. 매칭 공개는 언제든 프로필에서 끌 수 있어요.</p></div>`;
 document.addEventListener('click',e=>{if(e.target.closest('[data-policy]')){e.preventDefault();openSheet(POLICY);}});
+if(/[?&]privacy\b/.test(location.search)) setTimeout(()=>openSheet(POLICY),400);
 
 
 /* ================= 화면 전환 ================= */
